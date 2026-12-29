@@ -108,10 +108,10 @@ def head(title, desc, path, crumbs=None, extra_ld=None, noindex=False):
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=3">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=4">
 <script type="application/ld+json">{ld}</script>
-<script>document.documentElement.classList.remove('nojs')</script>
+<script>(function(){{var h=document.documentElement;h.classList.remove('nojs');try{{if(sessionStorage.getItem('seen'))h.classList.add('seen');if(sessionStorage.getItem('tr'))h.classList.add('tr-in','seen')}}catch(e){{}}}})()</script>
 </head>
 '''
 
@@ -134,8 +134,11 @@ def header(active):
     return f'''<body class="loading">
 <div id="progress"></div>
 <div id="loader" aria-hidden="true"><div class="panel top"></div><div class="panel bot"></div>
-<div class="mid"><div class="omega">Ω</div><div class="count">000</div><div class="bar"><i></i></div></div></div>
-<div id="curtain"></div><div class="cur"></div><div class="cur-dot"></div>
+<div class="tag"><span>Bahaa Ghnimat</span><span>Portfolio · 2026</span></div>
+<div class="mid"><div class="omega">Ω</div></div><div class="cnt">0</div><div class="bar"><i></i></div></div>
+<div id="shutter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><div class="sh"></div></div>
+<script>try{{var l=sessionStorage.getItem('trl');if(l&&document.documentElement.classList.contains('tr-in')){{document.querySelector('#shutter .sh').innerHTML=l;sessionStorage.removeItem('trl')}}}}catch(e){{}}</script>
+<div class="cur"></div><div class="cur-dot"></div>
 <header class="nav"><div class="wrap in">
 <a class="logo" href="/" aria-label="Bahaa Ghnimat — home"><b>Ω</b><span>Bahaa Ghnimat</span></a>
 <ul class="menu">{"".join(items)}</ul>
@@ -148,7 +151,7 @@ def header(active):
 def footer():
     return f'''<footer><div class="wrap in"><span>© 2026 Bahaa Ghnimat. All rights reserved.</span>
 <span><a href="/">Home</a> · <a href="/math291">Math291</a> · <a href="/omega">Omega</a> · <a href="{OMEGA}" target="_blank" rel="noopener">omegaedu.tech</a></span></div></footer>
-<script src="/assets/main.js?v=3" defer></script>
+<script src="/assets/vendor/gsap.min.js"></script><script src="/assets/vendor/ScrollTrigger.min.js"></script><script src="/assets/vendor/SplitText.min.js"></script><script src="/assets/vendor/lenis.min.js"></script><script src="/assets/main.js?v=4"></script>
 </body></html>
 '''
 
@@ -179,48 +182,48 @@ def home():
     shots = []
     for i in range(3):
         if i < len(events):
-            shots.append(f'<figure class="shot rv z"><img src="/assets/events/{os.path.basename(events[i])}" alt="Academic seminar by Bahaa Ghnimat" loading="lazy"></figure>')
+            shots.append(f'<figure class="shot rv" data-cursor="View"><img src="/assets/events/{os.path.basename(events[i])}" alt="Academic seminar by Bahaa Ghnimat" loading="lazy"></figure>')
         else:
-            shots.append('<figure class="shot rv z">SEMINAR PHOTO · COMING SOON</figure>')
+            shots.append('<figure class="shot rv" data-cursor="View">SEMINAR PHOTO · COMING SOON</figure>')
     if len(events) > 3:  # extra photos extend the grid
         for e in events[3:]:
-            shots.append(f'<figure class="shot rv z" style="grid-column:span 4;grid-row:span 2"><img src="/assets/events/{os.path.basename(e)}" alt="Academic seminar by Bahaa Ghnimat" loading="lazy"></figure>')
+            shots.append(f'<figure class="shot rv" data-cursor="View" style="grid-column:span 4;grid-row:span 2"><img src="/assets/events/{os.path.basename(e)}" alt="Academic seminar by Bahaa Ghnimat" loading="lazy"></figure>')
 
     dots = "".join(f'<a href="#{i}" aria-label="{l}"><span>{l}</span></a>' for i, l in
                    [("home", "Intro"), ("about", "About"), ("experience", "Experience"), ("omega", "Omega"), ("certifications", "Certifications"), ("seminars", "Seminars"), ("github", "Open source"), ("contact", "Contact")])
 
     body = f'''<nav class="dots" aria-label="Sections">{dots}</nav>
 <main>
-<section class="hero" id="home"><canvas id="field" aria-hidden="true"></canvas>
-<div class="wrap"><div>
-<div class="hello rv"><i></i> AVAILABLE FOR COLLABORATION</div>
-<h1><span class="line split">Bahaa</span><span class="line split"><em>Ghnimat</em></span></h1>
-<p class="role rv" id="role" data-roles='["Peer Instructor of Mathematical Software","Founder of Omega","Computational Mathematics Enthusiast","Author of a 170-page Maple &amp; Mathematica manual"]' style="--d:.3s"><span class="t">Peer Instructor of Mathematical Software</span><span class="caret"></span></p>
-<p class="bio rv" style="--d:.4s">With a strong passion for computational mathematics, I specialize in simplifying complex mathematical software packages (Maple, Mathematica, Python) for university students through interactive peer instruction, comprehensive reference materials, and academic seminars.</p>
-<div class="ctas rv" style="--d:.5s"><a class="btn gold" href="#experience">View my experience {ARROW}</a><a class="btn ghost" href="{OMEGA}" target="_blank" rel="noopener">Explore Omega {ARROW}</a><button class="btn ghost" data-print type="button">Save as PDF CV</button></div>
-</div>
-<div class="portrait rv z" style="--d:.2s"><div class="tilt"><div class="ring"></div><div class="arch"></div>
+<section class="hero" id="home"><canvas id="gl" aria-hidden="true"></canvas>
+<h1 class="hero-name" data-hi><span class="n1">Bahaa</span><span class="n2">Ghnimat</span></h1>
+<div class="hero-fig" data-hi><div class="disc"></div><div class="ringline"></div>
 <img class="me" src="/assets/bahaa-cutout.webp" width="628" height="958" alt="Bahaa Ghnimat — peer instructor of mathematical software and founder of Omega" fetchpriority="high">
-<span class="sym">∑</span><span class="sym">∫</span><span class="sym">π</span><span class="sym">∞</span>
-<div class="badge"><b>3</b>semesters teaching</div><div class="badge b2"><b>100+</b>students per semester</div></div></div>
-</div><div class="scroll-cue"><span>SCROLL</span><i></i></div></section>
+<span class="sym">∑</span><span class="sym">∫</span><span class="sym">π</span><span class="sym">∞</span></div>
+<div class="hero-l"><div class="hello hi" data-hi><i></i> Available for collaboration</div>
+<p class="role hi" data-hi id="role" data-roles='["Peer Instructor of Mathematical Software","Founder of Omega","Computational Mathematics Enthusiast","Author of a 170-page Maple &amp; Mathematica manual"]'><span class="t">Peer Instructor of Mathematical Software</span><span class="caret"></span></p>
+<p class="bio hi" data-hi>With a strong passion for computational mathematics, I specialize in simplifying complex mathematical software packages (Maple, Mathematica, Python) for university students through interactive peer instruction, comprehensive reference materials, and academic seminars.</p></div>
+<div class="hero-r"><div class="badges hi" data-hi><div class="badge"><b>3</b>semesters teaching</div><div class="badge"><b>100+</b>students / semester</div></div>
+<a class="btn gold hi" data-hi href="#experience">View my experience {ARROW}</a>
+<a class="btn ghost hi" data-hi href="{OMEGA}" target="_blank" rel="noopener">Explore Omega {ARROW}</a></div>
+<div class="scroll-cue" data-hi><span>SCROLL</span><i></i></div></section>
 
 <div class="marq" aria-hidden="true"><div class="tr">{mq}</div></div>
 
-<section id="about"><div class="wrap"><div class="about">
-<div><div class="eyebrow rv">01 — About</div><h2 class="title split">Where mathematics meets code.</h2></div>
-<div><p class="rv"><strong>I'm Bahaa Ghnimat</strong> — a peer instructor at Yarmouk University who turns intimidating mathematical software into something students actually enjoy using.</p>
-<p class="rv">My work sits at the bridge between <strong>theoretical mathematics</strong> and <strong>programming logic</strong>: authoring reference manuals, designing lab tests, teaching hundreds of students, and building <strong>Omega</strong>, an online platform that makes university courses clear and interactive.</p>
-<div class="chips rv"><span class="chip">Maple</span><span class="chip">Mathematica</span><span class="chip">Python</span><span class="chip">Calculus</span><span class="chip">Linear Algebra</span><span class="chip">Differential Equations</span><span class="chip">Discrete Math</span><span class="chip">Teaching</span></div></div></div>
-<div class="stats">
+<section id="about"><div class="wrap">
+<div class="eyebrow rv">01 — About</div>
+<h2 class="statement stm">I turn <em>intimidating</em> mathematical software into something students actually <em>enjoy</em> — bridging theoretical mathematics with programming logic.</h2>
+<div class="bento">
+<div class="b-text card rv"><p><strong>I'm Bahaa Ghnimat</strong> — a peer instructor at Yarmouk University who simplifies Maple, Mathematica and Python for university students.</p>
+<p>My work sits at the bridge between <strong>theoretical mathematics</strong> and <strong>programming logic</strong>: authoring reference manuals, designing lab tests, teaching hundreds of students, and building <strong>Omega</strong>, an online platform that makes university courses clear and interactive.</p></div>
 <div class="stat rv"><b data-count="3">0</b><span>Semesters as primary peer instructor</span></div>
-<div class="stat rv" style="--d:.08s"><b data-count="100">0<sup>+</sup></b><span>Students taught every semester</span></div>
-<div class="stat rv" style="--d:.16s"><b data-count="170">0</b><span>Pages in my reference manual</span></div>
-<div class="stat rv" style="--d:.24s"><b data-count="5">0</b><span>Video labs published on Omega</span></div>
+<div class="stat rv"><b data-count="100">0<sup>+</sup></b><span>Students taught every semester</span></div>
+<div class="stat rv"><b data-count="170">0</b><span>Pages in my reference manual</span></div>
+<div class="stat rv"><b data-count="5">0</b><span>Video labs published on Omega</span></div>
+<div class="b-chips rv"><span class="chip">Maple</span><span class="chip">Mathematica</span><span class="chip">Python</span><span class="chip">Calculus</span><span class="chip">Linear Algebra</span><span class="chip">Differential Equations</span><span class="chip">Discrete Math</span><span class="chip">Teaching</span></div>
 </div></div></section>
 
 <section id="experience" style="background:var(--bg2);border-block:1px solid var(--line)"><div class="wrap">
-<div class="eyebrow rv">02 — Academic Experience</div><h2 class="title split">Peer Instructor for <em>Math 291</em></h2>
+<div class="eyebrow rv">02 — Academic Experience</div><h2 class="title st">Peer Instructor for <em>Math 291</em></h2>
 <p class="lead rv">Mathematical Software Packages — Faculty of Science, Yarmouk University.</p>
 <div class="tl"><div class="fill"></div>
 <div class="job"><div class="when">Last three academic semesters</div><h3>Primary Peer Instructor — Math 291</h3><div class="org">Yarmouk University · Mathematical Software Packages (Maple &amp; Mathematica)</div>
@@ -234,29 +237,29 @@ def home():
 <a class="btn ghost" href="#omega">See the platform {ARROW}</a></div>
 </div></div></section>
 
-<section id="omega" class="omega"><div class="wrap grid">
-<div><div class="eyebrow rv">03 — My Project</div><h2 class="title split">Omega — learning, <em>reimagined.</em></h2>
+<section id="omega" class="omega"><div class="omega-bg" aria-hidden="true">Omega Ω Omega</div><div class="wrap grid">
+<div><div class="eyebrow rv">03 — My Project</div><h2 class="title st">Omega — learning, <em>reimagined.</em></h2>
 <p class="lead rv">Omega is the learning platform I founded to give university students what I wished I had: clear explanations, structured practice and instant feedback — all in one place.</p>
 <div class="feats rv"><div class="feat"><b>Video labs</b>Step-by-step Maple walkthroughs</div><div class="feat"><b>Command Finder</b>52 Maple commands with examples</div><div class="feat"><b>Practice bank</b>44 questions with full answers</div><div class="feat"><b>Library &amp; exams</b>PDF notes + a 50-minute midterm</div></div>
 <div class="ctas rv" style="display:flex;gap:14px;flex-wrap:wrap"><a class="btn gold" href="{OMEGA}" target="_blank" rel="noopener">Open omegaedu.tech {ARROW}</a><a class="btn ghost" href="/omega">Read the story</a></div></div>
-<div class="bigO rv z" aria-hidden="true">Ω</div></div></section>
+<div class="bigO" aria-hidden="true">Ω</div></div></section>
 
-<section id="certifications"><div class="wrap"><div class="eyebrow rv">04 — Credentials</div><h2 class="title split">Professional <em>Certifications</em></h2>
+<section id="certifications"><div class="wrap"><div class="eyebrow rv">04 — Credentials</div><h2 class="title st">Professional <em>Certifications</em></h2>
 <p class="lead rv">Completed advanced professional coursework to bridge theoretical foundations with applied mathematical strategies.</p></div>
 <div class="wrap"><div class="certs">{"".join(certs)}</div></div></section>
 
-<section id="seminars" style="background:var(--bg2);border-block:1px solid var(--line)"><div class="wrap"><div class="eyebrow rv">05 — Community</div><h2 class="title split">Leadership &amp; Academic <em>Seminars</em></h2>
+<section id="seminars" style="background:var(--bg2);border-block:1px solid var(--line)"><div class="wrap"><div class="eyebrow rv">05 — Community</div><h2 class="title st">Leadership &amp; Academic <em>Seminars</em></h2>
 <p class="lead rv">Presenting practical applications of mathematical software to fellow STEM students at the Faculty of Science — fostering a collaborative learning environment.</p>
 <div class="gallery">{"".join(shots)}</div></div></section>
 
-<section id="github"><div class="wrap"><div class="eyebrow rv">06 — Open Source</div><h2 class="title split">Code <em>&amp;</em> resources</h2>
-<a class="card gh rv" href="https://github.com/bahaaghnimat/Math-291-Mathematical-Software" target="_blank" rel="noopener"><img class="av" src="/assets/bahaa-cutout.webp" alt="" width="84" height="84">
+<section id="github"><div class="wrap"><div class="eyebrow rv">06 — Open Source</div><h2 class="title st">Code <em>&amp;</em> resources</h2>
+<a class="card gh rv" data-cursor="Open" href="https://github.com/bahaaghnimat/Math-291-Mathematical-Software" target="_blank" rel="noopener"><img class="av" src="/assets/bahaa-cutout.webp" alt="" width="84" height="84">
 <div><h3>bahaaghnimat / Math-291-Mathematical-Software</h3><p>Educational resources, scripts, and codes for Math 291 (Maple &amp; Mathematica) at Yarmouk University.</p><div class="tags"><span class="chip">Maple</span><span class="chip">Mathematica</span><span class="chip">Education</span></div></div>
 <span class="btn gold">View on GitHub {ARROW}</span></a></div></section>
 
 <section id="contact" class="contact"><div class="wrap"><div class="eyebrow rv" style="justify-content:center">07 — Connect</div>
 <h2 class="rv">Let's build <br><a href="{OMEGA}" target="_blank" rel="noopener">something great.</a></h2>
-<div class="socials rv">{socials_html()}</div></div></section>
+<div class="socials rv">{socials_html()}</div><div class="ctas rv" style="margin-top:34px"><button class="btn ghost" data-print type="button">Save as PDF CV</button></div></div><div class="giant" aria-hidden="true">Bahaa <em>Ghnimat</em></div></section>
 </main>
 '''
     return head("Bahaa Ghnimat | Peer Instructor of Mathematical Software & Founder of Omega", desc, "/") + header("home") + body + footer()
@@ -272,8 +275,8 @@ def inner(path, title, h1, desc, crumbs, lead, body_html, active="math291", em=N
     page = head(title, desc, path, crumbs=[("Home", "/")] + crumbs) + header(active) + f'''<main>
 <section class="phero"><canvas aria-hidden="true"></canvas><div class="wrap">
 <div class="crumbs rv"><a href="/">Home</a><span class="sep">/</span>{cr}</div>
-<h1 class="split">{h}</h1><p class="lead rv">{lead}</p>{sub}</div></section>
-<section style="padding-top:70px"><div class="wrap">{body_html}</div></section></main>''' + footer()
+<h1 class="st">{h}</h1><p class="lead rv">{lead}</p>{sub}</div></section>
+<section style="padding-top:50px"><div class="wrap">{body_html}</div></section></main>''' + footer()
     return page
 
 def lab_cards(link):
