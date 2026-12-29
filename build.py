@@ -40,6 +40,19 @@ LABS = [
  ("4", "Implicit differentiation, loops & arrays", "implicitdiff, changevar substitution, for/while loops, arrays and partial fractions."),
 ]
 
+LOGO = json.load(open(os.path.join(ROOT, "tools/logo_paths.json")))
+
+def word_svg():
+    reg = "".join(f'<path class="lp" d="{d}"/>' for d in LOGO["word"]["reg"])
+    ita = "".join(f'<path class="lp" d="{d}"/>' for d in LOGO["word"]["ital"])
+    return ('<svg class="lg-word" viewBox="-4 6 678 118" role="img" aria-label="Bahaa Ghnimat">'
+            f'<g class="g-reg">{reg}</g><g class="g-it">{ita}</g><path class="lg-line" d="M0 118H670"/></svg>')
+
+def mark_svg():
+    reg = "".join(f'<path d="{d}"/>' for d in LOGO["mono"]["reg"])
+    ita = "".join(f'<path d="{d}"/>' for d in LOGO["mono"]["ital"])
+    return f'<svg class="lg-mark" viewBox="-4 14 134 120" aria-hidden="true"><g class="m-reg">{reg}</g><g class="m-it">{ita}</g></svg>'
+
 NAV = [("Home", "/", "home"),
        ("Math291", "/math291", "math291"),
        ("Omega", "/omega", "omega")]
@@ -109,7 +122,7 @@ def head(title, desc, path, crumbs=None, extra_ld=None, noindex=False):
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=4">
+<link rel="stylesheet" href="/assets/style.css?v=6">
 <script type="application/ld+json">{ld}</script>
 <script>(function(){{var h=document.documentElement;h.classList.remove('nojs');try{{if(sessionStorage.getItem('seen'))h.classList.add('seen');if(sessionStorage.getItem('tr'))h.classList.add('tr-in','seen')}}catch(e){{}}}})()</script>
 </head>
@@ -134,13 +147,15 @@ def header(active):
     return f'''<body class="loading">
 <div id="progress"></div>
 <div id="loader" aria-hidden="true"><div class="panel top"></div><div class="panel bot"></div>
-<div class="tag"><span>Bahaa Ghnimat</span><span>Portfolio · 2026</span></div>
-<div class="mid"><div class="omega">Ω</div></div><div class="cnt">0</div><div class="bar"><i></i></div></div>
+<div class="glow"></div>
+<div class="tag"><span>Portfolio</span><span>MMXXVI</span></div>
+<div class="lock">{word_svg()}<div class="dom" data-t="bahaaghnimat.com"></div></div>
+<div class="pct"><span>0</span>%</div><div class="bar"><i></i></div></div>
 <div id="shutter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><div class="sh"></div></div>
 <script>try{{var l=sessionStorage.getItem('trl');if(l&&document.documentElement.classList.contains('tr-in')){{document.querySelector('#shutter .sh').innerHTML=l;sessionStorage.removeItem('trl')}}}}catch(e){{}}</script>
 <div class="cur"></div><div class="cur-dot"></div>
 <header class="nav"><div class="wrap in">
-<a class="logo" href="/" aria-label="Bahaa Ghnimat — home"><b>Ω</b><span>Bahaa Ghnimat</span></a>
+<a class="logo" href="/" aria-label="Bahaa Ghnimat — home">{mark_svg()}<span class="lt"><span class="nm"><i>Bahaa</i> <em>Ghnimat</em></span><small>bahaaghnimat.com</small></span></a>
 <ul class="menu">{"".join(items)}</ul>
 <a class="btn gold cta" href="{OMEGA}" target="_blank" rel="noopener">Visit Omega {ARROW}</a>
 <button class="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
@@ -151,7 +166,7 @@ def header(active):
 def footer():
     return f'''<footer><div class="wrap in"><span>© 2026 Bahaa Ghnimat. All rights reserved.</span>
 <span><a href="/">Home</a> · <a href="/math291">Math291</a> · <a href="/omega">Omega</a> · <a href="{OMEGA}" target="_blank" rel="noopener">omegaedu.tech</a></span></div></footer>
-<script src="/assets/vendor/gsap.min.js"></script><script src="/assets/vendor/ScrollTrigger.min.js"></script><script src="/assets/vendor/SplitText.min.js"></script><script src="/assets/vendor/lenis.min.js"></script><script src="/assets/main.js?v=4"></script>
+<script src="/assets/vendor/gsap.min.js"></script><script src="/assets/vendor/ScrollTrigger.min.js"></script><script src="/assets/vendor/SplitText.min.js"></script><script src="/assets/vendor/lenis.min.js"></script><script src="/assets/main.js?v=6"></script>
 </body></html>
 '''
 

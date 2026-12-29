@@ -275,21 +275,32 @@
       prepareHero();heroScroll();
       var loader=$('#loader');
       if(loader&&!seen&&!fromTr){
-        var o={v:0},cnt=$('.cnt',loader),bar=$('.bar i',loader),done=false,minT=false;
-        var ct=gsap.to(o,{v:92,duration:1.7,ease:'power2.inOut',onUpdate:function(){cnt.textContent=Math.round(o.v);bar.style.transform='scaleX('+o.v/100+')'}});
+        var pct=$('.pct span',loader),bar=$('.bar i',loader),paths=$$('.lp,.lg-line',loader),dom=$('.dom',loader);
+        var show=function(v){pct.textContent=Math.round(v);bar.style.transform='scaleX('+v/100+')'};
+        paths.forEach(function(p){var L=1500;try{L=p.getTotalLength()}catch(e){}p.style.strokeDasharray=L;p.style.strokeDashoffset=L});
+        dom.innerHTML=dom.dataset.t.split('').map(function(ch){return '<span'+(ch==='.'?' class="dot"':'')+'>'+ch+'</span>'}).join('');
+        var domCh=$$('span',dom);gsap.set(domCh,{opacity:0,y:10});
+        var draw=gsap.timeline({onUpdate:function(){show(draw.progress()*96)}});
+        draw.to(loader.querySelectorAll('.lp'),{strokeDashoffset:0,duration:1.35,stagger:.085,ease:'power2.inOut'})
+            .to(loader.querySelector('.lg-line'),{strokeDashoffset:0,duration:1.1,ease:'power2.inOut'},'-=1.2')
+            .to(loader.querySelectorAll('.lp'),{fillOpacity:1,duration:.9,stagger:.04,ease:'power1.out'},'-=.55')
+            .to(loader.querySelectorAll('.lp'),{strokeOpacity:0,duration:.8},'<')
+            .to(domCh,{opacity:1,y:0,duration:.6,stagger:.035,ease:'expo.out'},'-=.55');
+        var finished=false,drawn=false,ok=false;
         var finish=function(){
-          if(done)return;done=true;
-          gsap.to(o,{v:100,duration:.35,ease:'none',onUpdate:function(){cnt.textContent=Math.round(o.v);bar.style.transform='scaleX('+o.v/100+')'},onComplete:function(){
+          if(finished)return;finished=true;
+          var o={v:draw.progress()*96};
+          gsap.to(o,{v:100,duration:.4,ease:'none',onUpdate:function(){show(o.v)},onComplete:function(){
             var out=gsap.timeline({onComplete:function(){loader.style.display='none';try{sessionStorage.setItem('seen','1')}catch(e){}}});
-            out.to('.mid,.tag',{opacity:0,y:-40,duration:.6,ease:'power3.in'})
-               .to(cnt,{yPercent:-110,duration:.8,ease:'power3.in'},'<')
-               .to('#loader .top',{yPercent:-101,duration:1.2,ease:'expo.inOut'},'-=.1')
-               .to('#loader .bot',{yPercent:101,duration:1.2,ease:'expo.inOut'},'<')
-               .add(intro,'-=.85');
+            out.to('.lock',{scale:.9,opacity:0,y:-36,duration:.75,ease:'power3.in'})
+               .to('.tag,.pct,.glow',{opacity:0,duration:.5},'<')
+               .to('#loader .top',{yPercent:-101,duration:1.25,ease:'expo.inOut'},'-=.15')
+               .to('#loader .bot',{yPercent:101,duration:1.25,ease:'expo.inOut'},'<')
+               .add(intro,'-=.9');
           }});
         };
-        setTimeout(function(){minT=true;if(ok)finish()},1900);
-        var ok=false;Promise.race([ready,hard]).then(function(){ok=true;if(minT)finish()});
+        draw.eventCallback('onComplete',function(){drawn=true;setTimeout(function(){if(ok)finish()},350)});
+        Promise.race([ready,hard]).then(function(){ok=true;if(drawn)finish()});
       }else{
         var l=$('#loader');if(l)l.style.display='none';
         if(fromTr){
