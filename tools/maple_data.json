@@ -1,0 +1,3414 @@
+{
+  "labs": [
+    {
+      "ar": "اللاب 1: الأساسيات، الرسم، evalf و Digits و subs",
+      "en": "Lab 1: Basics, plotting, evalf, Digits, subs",
+      "v": [
+        "idQ3K0K3L6s"
+      ],
+      "q": [
+        [
+          "out",
+          [
+            "اكتب الناتج أو اوصف ما يفعله الأمر",
+            "Write the result or describe what it does"
+          ],
+          "plot(x*sin(x), x = 0..2*Pi, title = \"my plot\");",
+          "",
+          [
+            "يرسم x*sin(x) من 0 إلى 2π ويضيف العنوان \"my plot\".",
+            "Plots x*sin(x) on [0, 2*Pi] and adds the title \"my plot\"."
+          ]
+        ],
+        [
+          "out",
+          [
+            "اكتب الناتج أو اوصف ما يفعله الأمر",
+            "Write the result or describe what it does"
+          ],
+          "f := cos(a*x/(2*Pi)):\nsubs(a = Pi, f);",
+          "cos(x/2)",
+          [
+            "بيعوّض a بـ Pi داخل f.",
+            "Replaces a with Pi inside f."
+          ]
+        ],
+        [
+          "out",
+          [
+            "اكتب الناتج أو اوصف ما يفعله الأمر",
+            "Write the result or describe what it does"
+          ],
+          "P1 := plot(x^2, x = -2..2):\nP2 := textplot([1, 1, \"my plot\"]):\ndisplay([P1, P2]);",
+          "",
+          [
+            "يرسم x^2 على [-2, 2] مع النص \"my plot\" عند النقطة (1, 1) بنفس الرسمة. لازم with(plots): قبله.",
+            "Draws x^2 on [-2, 2] with the text \"my plot\" at (1, 1) on the same graph. Needs with(plots): first."
+          ]
+        ],
+        [
+          "out",
+          [
+            "اكتب الناتج أو اوصف ما يفعله الأمر",
+            "Write the result or describe what it does"
+          ],
+          "Digits := 50;\nevalf(sqrt(2));",
+          "",
+          [
+            "بيضبط الدقة على 50 خانة، فيطلع sqrt(2) بـ 50 خانة عشرية.",
+            "Sets the precision to 50 digits, so sqrt(2) is evaluated to 50 digits."
+          ]
+        ],
+        [
+          "out",
+          [
+            "شو الفرق بين الأمرين؟",
+            "What is the difference between these?"
+          ],
+          "evalf(Pi, 100);\n\nDigits := 100;\nevalf(Pi);",
+          "",
+          [
+            "الناتج واحد (π بـ 100 خانة). الأول بيأثر على هالأمر بس، والثاني بيغيّر الدقة لكل الحسابات اللاحقة (رجّعها Digits := 10).",
+            "Same result (Pi to 100 digits). The first affects only that command; the second changes the precision of all later calculations (reset with Digits := 10)."
+          ]
+        ],
+        [
+          "out",
+          [
+            "اكتب الناتج أو اوصف ما يفعله الأمر",
+            "Write the result or describe what it does"
+          ],
+          "subs(a + b = y, (a + b + c)^3);\nsubs(a = y - b, (a + b + c)^3);",
+          "(a + b + c)^3\n(y + c)^3",
+          [
+            "بالأول Maple بدور على الكتلة (a+b) كاملة وما بلاقيها داخل a+b+c فما بتتغير. بالثاني a متغير واضح فبتتبدل.",
+            "In the first, Maple looks for the whole block a+b, which is not inside a+b+c, so nothing changes. In the second, a is a clear variable, so it is replaced."
+          ]
+        ],
+        [
+          "err",
+          [
+            "اكتشف الخطأ وصححه",
+            "Find the error and fix it"
+          ],
+          "P1 := plot(x^2, x = 0..1):\ndisplay(P1);",
+          "with(plots):\nP1 := plot(x^2, x = 0..1):\ndisplay(P1);",
+          [
+            "لم يتم استدعاء حزمة plots قبل display.",
+            "The plots package was not loaded before display."
+          ]
+        ],
+        [
+          "err",
+          [
+            "اكتشف الخطأ وصححه",
+            "Find the error and fix it"
+          ],
+          "Digits = 20;\nevalf(Pi);",
+          "Digits := 20;\nevalf(Pi);",
+          [
+            "للإسناد نستخدم := بدل =.",
+            "Use := for assignment, not =."
+          ]
+        ],
+        [
+          "err",
+          [
+            "اكتشف الخطأ وصححه",
+            "Find the error and fix it"
+          ],
+          "plot(tan^2(x), x = 0..1);",
+          "plot(tan(x)^2, x = 0..1);",
+          [
+            "الأس للاقتران المثلثي بيكتب بعد الزاوية.",
+            "The power of a trig function goes after the argument."
+          ]
+        ],
+        [
+          "code",
+          [
+            "عرّف g(x) = x^3 * e^(2x^2) * sin(3x)، اشتقه، جمّع الحدود بالنسبة لـ x، عوّض x = Pi/6 ثم أجبر Maple على الحساب.",
+            "Define g(x) = x^3 * e^(2x^2) * sin(3x), differentiate it, collect in x, substitute x = Pi/6, then force evaluation."
+          ],
+          "",
+          "g := x^3*exp(2*x^2)*sin(3*x):\na := diff(g, x);\nb := collect(a, x);\nsubs(x = Pi/6, b);\neval(%);",
+          [
+            "(%) بتستدعي آخر ناتج.",
+            "(%) recalls the last result."
+          ]
+        ],
+        [
+          "code",
+          [
+            "ارسم رسم قطبي لـ r = cos(3*theta).",
+            "Make a polar plot of r = cos(3*theta)."
+          ],
+          "",
+          "plot([cos(3*theta), theta, theta = 0..2*Pi], coords = polar);",
+          [
+            "لازم تكتب اسم المتغير theta و coords = polar.",
+            "Write the variable name theta and coords = polar."
+          ]
+        ]
+      ]
+    },
+    {
+      "ar": "اللاب 2: النهايات، الجبر، fsolve، piecewise، الأعداد المركبة",
+      "en": "Lab 2: Limits, algebra, fsolve, piecewise, complex numbers",
+      "v": [
+        "WDnSOMcECpw"
+      ],
+      "q": [
+        [
+          "out",
+          [
+            "اكتب الناتج أو اوصف ما يفعله الأمر",
+            "Write the result or describe what it does"
+          ],
+          "limit((x^2 - 4)/(x - 2), x = 2);",
+          "4",
+          [
+            "",
+            ""
+          ]
+        ],
+        [
+          "out",
+          [
+            "اكتب الناتج أو اوصف ما يفعله الأمر",
+            "Write the result or describe what it does"
+          ],
+          "limit(1/x, x = 0, right);",
+          "infinity",
+          [
+            "النهاية من اليمين بتروح لـ +∞.",
+            "The right-hand limit goes to +infinity."
+          ]
+        ],
+        [
+          "out",
+          [
+            "اكتب الناتج أو اوصف ما يفعله الأمر",
+            "Write the result or describe what it does"
+          ],
+          "fsolve(cos(x) = x);",
+          "0.7390851332",
+          [
+            "بيحل المعادلة عددياً (جذر cos(x) = x) بدقة 10 خانات افتراضياً.",
+            "Solves numerically (root of cos(x) = x), 10 digits by default."
+          ]
+        ],
+        [
+          "out",
+          [
+            "اكتب الناتج أو اوصف ما يفعله الأمر",
+            "Write the result or describe what it does"
+          ],
+          "evalc(Re((2 + 3*I)/(5 - 7*I)));\nevalc(Im((2 + 3*I)/(5 - 7*I)));",
+          "-11/74\n29/74",
+          [
+            "I بحرف كبير للعدد التخيلي.",
+            "I is written as a capital letter."
+          ]
+        ],
+        [
+          "out",
+          [
+            "اكتب الناتج أو اوصف ما يفعله الأمر",
+            "Write the result or describe what it does"
+          ],
+          "factor(x^2 + 5*x + 6);",
+          "(x + 3)*(x + 2)",
+          [
+            "",
+            ""
+          ]
+        ],
+        [
+          "err",
+          [
+            "اكتشف الخطأ وصححه",
+            "Find the error and fix it"
+          ],
+          "lim((x - 3)/(x - 1), x -> 3);",
+          "limit((x - 3)/(x - 1), x = 3);",
+          [
+            "الأمر limit مش lim، و = بدل ->.",
+            "The command is limit, not lim, and use = instead of ->."
+          ]
+        ],
+        [
+          "err",
+          [
+            "اكتشف الخطأ وصححه",
+            "Find the error and fix it"
+          ],
+          "limit(1/x, x = 0, from right);",
+          "limit(1/x, x = 0, right);",
+          [
+            "ما بنكتب from، بنكتب right بس.",
+            "Do not write from; just write right."
+          ]
+        ],
+        [
+          "err",
+          [
+            "اكتشف الخطأ وصححه",
+            "Find the error and fix it"
+          ],
+          "evalc(Re(4 + 5i));",
+          "evalc(Re(4 + 5*I));",
+          [
+            "نقص علامة الضرب *، وI لازم حرف كبير.",
+            "Missing the * sign, and I must be a capital letter."
+          ]
+        ],
+        [
+          "err",
+          [
+            "اكتشف الخطأ وصححه",
+            "Find the error and fix it"
+          ],
+          "fsolve(x^2 - 5*x + 6);",
+          "fsolve(x^2 - 5*x + 6 = 0, x);",
+          [
+            "اكتب المعادلة كاملة (= 0) وحدد المتغير.",
+            "Write the full equation (= 0) and name the variable."
+          ]
+        ],
+        [
+          "code",
+          [
+            "عرّف f(x) = |x|^x عندما x لا تساوي 0 و f(0) = 1. جد النهاية عند 0 وارسمه على [-1, 1].",
+            "Define f(x) = |x|^x for x not equal to 0 and f(0) = 1. Find the limit at 0 and plot it on [-1, 1]."
+          ],
+          "",
+          "f := piecewise(x <> 0, abs(x)^x, x = 0, 1);\nlimit(f, x = 0);\nplot(f, x = -1..1);",
+          [
+            "النهاية 1 وتساوي f(0) فالاقتران متصل عند 0. من الرسمة في مماس عمودي عند 0 فالمشتقة غير موجودة هناك.",
+            "The limit is 1, equal to f(0), so f is continuous at 0. The graph shows a vertical tangent at 0, so the derivative does not exist there."
+          ]
+        ],
+        [
+          "code",
+          [
+            "جد 3 جذور لـ e^(-x)*sin(3x) + cosh(x)*cos(2x) على [0, 5] بدقة 10 خانات.",
+            "Find 3 roots of e^(-x)*sin(3x) + cosh(x)*cos(2x) on [0, 5] to 10 significant digits."
+          ],
+          "",
+          "a := exp(-x)*sin(3*x) + cosh(x)*cos(2*x);\nplot(a, x = 0..5);\nDigits := 10;\nfsolve(a, x, x = 0..1);\nfsolve(a, x, x = 0..2);\nfsolve(a, x, x = 0..3);",
+          [
+            "الفترات بتنختار من الرسمة (انظر الفيديو).",
+            "The intervals are chosen from the graph (see the video)."
+          ]
+        ]
+      ]
+    },
+    {
+      "ar": "اللاب 3: تايلور، التكامل، مجاميع ريمان، إكمال المربع",
+      "en": "Lab 3: Taylor series, integrals, Riemann sums, completing the square",
+      "v": [
+        "fEr6ZHqYKwQ"
+      ],
+      "q": [
+        [
+          "out",
+          [
+            "اكتب الناتج أو اوصف ما يفعله الأمر",
+            "Write the result or describe what it does"
+          ],
+          "taylor(exp(x), x = 0, 5);",
+          "1 + x + 1/2*x^2 + 1/6*x^3 + 1/24*x^4 + O(x^5)",
+          [
+            "n هي الرتبة، وحد الخطأ هو O(x^n).",
+            "n is the order, and the error term is O(x^n)."
+          ]
+        ],
+        [
+          "out",
+          [
+            "اكتب الناتج أو اوصف ما يفعله الأمر",
+            "Write the result or describe what it does"
+          ],
+          "T := taylor(sin(x), x = 0, 6);\nconvert(T, polynom);",
+          "x - 1/6*x^3 + 1/120*x^5",
+          [
+            "convert(T, polynom) بيحذف حد الخطأ O(x^6). لازم تكتب polynom.",
+            "convert(T, polynom) removes the error term O(x^6). You must write polynom."
+          ]
+        ],
+        [
+          "out",
+          [
+            "اكتب الناتج أو اوصف ما يفعله الأمر",
+            "Write the result or describe what it does"
+          ],
+          "A := Int(x^2, x = 0..1);\nvalue(A);",
+          "1/3",
+          [
+            "Int (حرف كبير) بيعرض التكامل بدون حساب، و value بيحسبه.",
+            "Int (capital I) only displays the integral; value computes it."
+          ]
+        ],
+        [
+          "code",
+          [
+            "int(exp(x^2)/(x^2 + 1), x = 0..1) رجّع التكامل نفسه بدون حل. كيف بنجبر Maple يعطي ناتج؟",
+            "int(exp(x^2)/(x^2 + 1), x = 0..1) returned the integral unevaluated. How do you force an answer?"
+          ],
+          "",
+          "evalf(int(exp(x^2)/(x^2 + 1), x = 0..1));\n# 1.075954768",
+          [
+            "بنستخدم تقريب عددي.",
+            "Use a numerical approximation."
+          ]
+        ],
+        [
+          "code",
+          [
+            "اعرض (بدون حساب) التكامل: e^(x^2+1)*sin(3x) / arctanh(x^2+2) dx",
+            "Display (without evaluating) the integral of e^(x^2+1)*sin(3x) / arctanh(x^2+2) dx"
+          ],
+          "",
+          "Int(exp(x^2 + 1)*sin(3*x)/arctanh(x^2 + 2), x);",
+          [
+            "",
+            ""
+          ]
+        ],
+        [
+          "code",
+          [
+            "لـ f(x) = x^3 على [0, 1] بـ 10 صناديق: هل leftsum تقدير أقل (under) أم أكبر (over)؟ اكتب الأوامر والقيمة.",
+            "For f(x) = x^3 on [0, 1] with 10 boxes: is leftsum an under- or over-estimate? Write the commands and value."
+          ],
+          "",
+          "with(student):\nleftsum(x^3, x = 0..1, 10);\nevalf(%);   # 0.2025\nrightsum(x^3, x = 0..1, 10);\nevalf(%);   # 0.3025",
+          [
+            "x^3 متزايد: leftsum تقدير أقل (under) و rightsum تقدير أكبر (over). القيمة الحقيقية 0.25 بينهم.",
+            "x^3 is increasing: leftsum is an under-estimate and rightsum an over-estimate. The true value 0.25 lies between them."
+          ]
+        ],
+        [
+          "out",
+          [
+            "شو بصير بقيمة leftsum لما نزيد عدد الصناديق إلى 50 ثم 100 ثم 1000؟",
+            "What happens to leftsum when the number of boxes goes 50, 100, then 1000?"
+          ],
+          "leftsum(x^3, x = 0..1, 50);   evalf(%);\nleftsum(x^3, x = 0..1, 100);  evalf(%);\nleftsum(x^3, x = 0..1, 1000); evalf(%);",
+          "0.2401000000\n0.2450250000\n0.2495002500",
+          [
+            "كل ما زاد عدد الصناديق بتقترب القيمة أكثر من 0.25.",
+            "As the number of boxes grows, the value gets closer to 0.25."
+          ]
+        ],
+        [
+          "out",
+          [
+            "اكتب الناتج أو اوصف ما يفعله الأمر",
+            "Write the result or describe what it does"
+          ],
+          "with(student):\ncompletesquare(x^2 + 4*x - 6, x);",
+          "(x + 2)^2 - 10",
+          [
+            "بتفيد لتبسيط تكاملات فيها حدود تربيعية.",
+            "Useful for simplifying integrals with quadratic terms."
+          ]
+        ],
+        [
+          "out",
+          [
+            "أي هذه الأوامر يحتاج with(student)؟ plot، title داخل plot، factor، leftbox/rightbox، leftsum/rightsum، completesquare",
+            "Which of these need with(student)? plot, title inside plot, factor, leftbox/rightbox, leftsum/rightsum, completesquare"
+          ],
+          "",
+          "يحتاج: leftbox, rightbox, leftsum, rightsum, completesquare (وكمان changevar)\nما بحتاج: plot, title, factor",
+          [
+            "",
+            "Needs it: leftbox, rightbox, leftsum, rightsum, completesquare (and changevar).\nDoes not need it: plot, title, factor."
+          ]
+        ],
+        [
+          "err",
+          [
+            "اكتشف الخطأ وصححه",
+            "Find the error and fix it"
+          ],
+          "leftbox(x^2, x = 0..1, 10);",
+          "with(student):\nleftbox(x^2, x = 0..1, 10);",
+          [
+            "لازم تحمّل حزمة student أولاً.",
+            "Load the student package first."
+          ]
+        ]
+      ]
+    },
+    {
+      "ar": "اللاب 4: الاشتقاق الضمني، التعويض، الحلقات والمصفوفات",
+      "en": "Lab 4: Implicit differentiation, substitution, loops and arrays",
+      "v": [
+        "1siv1WJyuZs",
+        "eGC4k_zlVHU"
+      ],
+      "q": [
+        [
+          "out",
+          [
+            "اكتب الناتج أو اوصف ما يفعله الأمر",
+            "Write the result or describe what it does"
+          ],
+          "implicitdiff(x^2 + y^2 = 1, y, x);",
+          "-x/y",
+          [
+            "الترتيب مهم: (المعادلة, y, x) يعني dy/dx.",
+            "Order matters: (equation, y, x) means dy/dx."
+          ]
+        ],
+        [
+          "out",
+          [
+            "اكتب الناتج أو اوصف ما يفعله الأمر",
+            "Write the result or describe what it does"
+          ],
+          "with(student):\nchangevar(x^2 + 1 = u, Int(x*sin(x^2 + 1), x), u);",
+          "",
+          [
+            "بيعمل تعويض u = x^2 + 1 داخل التكامل بدون حسابه. لازم with(student) وInt بحرف كبير.",
+            "Performs the substitution u = x^2 + 1 inside the integral without evaluating it. Needs with(student) and a capital Int."
+          ]
+        ],
+        [
+          "code",
+          [
+            "اكتب الأوامر لحساب التكامل: x*(x^2 + 1)^5 dx بالتعويض u = x^2 + 1.",
+            "Write the commands to evaluate the integral of x*(x^2 + 1)^5 dx using u = x^2 + 1."
+          ],
+          "",
+          "with(student):\nA := Int(x*(x^2 + 1)^5, x);\nchangevar(x^2 + 1 = u, A, u);\nvalue(%);",
+          [
+            "",
+            ""
+          ]
+        ],
+        [
+          "code",
+          [
+            "اكتب حلقة بتلاقي أول 3 أعداد أولية أكبر من 50 وتخزنها بمصفوفة.",
+            "Write a loop that finds the first 3 primes greater than 50 and stores them in an array."
+          ],
+          "",
+          "P := array(1..3):\nk := 50:\nfor i from 1 to 3 do\n  k := nextprime(k):\n  P[i] := k:\nend do;\neval(P);",
+          [
+            "الناتج: [53, 59, 61]. انتبه 51 و57 مش أوليين.",
+            "Output: [53, 59, 61]. Note 51 and 57 are not prime."
+          ]
+        ],
+        [
+          "out",
+          [
+            "شو الأعداد الثلاثة المخزنة بالمصفوفة a؟",
+            "What are the three numbers stored in array a?"
+          ],
+          "a := array(1..3):\na[1] := nextprime(10):\na[2] := nextprime(a[1]):\na[3] := nops([x, y, z, w]):\neval(a);",
+          "[11, 13, 4]",
+          [
+            "a[3] = عدد عناصر القائمة = 4.",
+            "a[3] is the number of elements in the list = 4."
+          ]
+        ],
+        [
+          "out",
+          [
+            "اكتب ناتج البرنامج.",
+            "Write the output of the program."
+          ],
+          "A := array(1..10):\nfor i from 1 to 10 do\n  A[i] := i^2;\nend do;\neval(A);",
+          "[1, 4, 9, 16, 25, 36, 49, 64, 81, 100]",
+          [
+            "",
+            ""
+          ]
+        ],
+        [
+          "out",
+          [
+            "اكتب ناتج البرنامج وقيمة n.",
+            "Write the output of the program and the value of n."
+          ],
+          "A := [3, 15, 6, 20, 9, 30, 4]:\nS := {}:\nn := 0:\nfor i from 1 to 7 while n < 2 do\n  if A[i] > 10 then\n    S := {op(S), A[i]};\n    n := nops(S);\n  end if;\nend do;\nprint(S);",
+          "{15, 20}   (n = 2)",
+          [
+            "لما n توصل 2 (عند i = 4) بتتوقف الحلقة فما بتوصل للعدد 30.",
+            "When n reaches 2 (at i = 4) the loop stops, so it never reaches 30."
+          ]
+        ],
+        [
+          "out",
+          [
+            "اكتب ناتج البرنامج.",
+            "Write the output of the program."
+          ],
+          "A := [4, 11, 20, 7, 6, 9]:\nB := {}:\nfor i from 1 to 6 do\n  if is(A[i], odd) then\n    B := {op(B), A[i]};\n  end if;\nend do;\nprint(B);",
+          "{7, 9, 11}",
+          [
+            "بيجمع الأعداد الفردية بس بالمجموعة B.",
+            "Collects only the odd numbers into the set B."
+          ]
+        ],
+        [
+          "code",
+          [
+            "فكّك f(x) = (7x + 3)/(x^2 + 3x + 2) إلى كسور جزئية.",
+            "Break f(x) = (7x + 3)/(x^2 + 3x + 2) into partial fractions."
+          ],
+          "",
+          "f := (7*x + 3)/(x^2 + 3*x + 2);\nconvert(f, parfrac, x);\n# 11/(x + 2) - 4/(x + 1)",
+          [
+            "",
+            ""
+          ]
+        ],
+        [
+          "err",
+          [
+            "اكتشف الخطأ وصححه",
+            "Find the error and fix it"
+          ],
+          "diff(sin(x), x, 3);   # third derivative",
+          "diff(sin(x), x$3);\n# or diff(sin(x), x, x, x);",
+          [
+            "المشتقة من الرتبة n بتنكتب x$n.",
+            "The nth derivative is written x$n."
+          ]
+        ],
+        [
+          "err",
+          [
+            "اكتشف الخطأ وصححه",
+            "Find the error and fix it"
+          ],
+          "for i from 1 to 5\n  print(i^2);\nend;",
+          "for i from 1 to 5 do\n  print(i^2);\nend do;",
+          [
+            "نقص do بالسطر الأول والإغلاق لازم end do.",
+            "Missing do on the first line, and the loop must end with end do."
+          ]
+        ],
+        [
+          "err",
+          [
+            "اكتشف الخطأ وصححه",
+            "Find the error and fix it"
+          ],
+          "rand(1..1000);",
+          "rand(1..1000)();",
+          [
+            "القوسين الفاضيين () إجباريين.",
+            "The empty parentheses () are required."
+          ]
+        ]
+      ]
+    }
+  ],
+  "bank": [
+    {
+      "q": [
+        "شو الأمر الصحيح لإسناد اقتران إلى اسم؟",
+        "Which is the correct way to assign a function to a name?"
+      ],
+      "c": "",
+      "o": [
+        "f = x^2",
+        "f := x^2",
+        "f: x^2",
+        "f =: x^2"
+      ],
+      "a": 1,
+      "w": [
+        "الإسناد بـ := ، أما = فللمعادلات والشروط.",
+        "Assignment uses :=. The = sign is for equations and conditions."
+      ]
+    },
+    {
+      "q": [
+        "كيف بنكتب العدد π بالميبل؟",
+        "How do you write the number pi in Maple?"
+      ],
+      "c": "",
+      "o": [
+        "pi",
+        "Pi",
+        "PI",
+        "3.14"
+      ],
+      "a": 1,
+      "w": [
+        "لازم P كبيرة: Pi.",
+        "It must be Pi with a capital P."
+      ]
+    },
+    {
+      "q": [
+        "كيف بنكتب الوحدة التخيلية؟",
+        "How do you write the imaginary unit?"
+      ],
+      "c": "",
+      "o": [
+        "i",
+        "I",
+        "Im",
+        "img"
+      ],
+      "a": 1,
+      "w": [
+        "I بحرف كبير.",
+        "A capital I."
+      ]
+    },
+    {
+      "q": [
+        "شو بعمل الرمز : بآخر السطر؟",
+        "What does ending a line with a colon (:) do?"
+      ],
+      "c": "",
+      "o": [
+        [
+          "بنفذ الأمر وبيخفي الناتج",
+          "Runs the command and hides the output"
+        ],
+        [
+          "بيطبع الناتج مرتين",
+          "Prints the output twice"
+        ],
+        [
+          "بيعطي خطأ",
+          "Gives an error"
+        ],
+        [
+          "بيمسح كل المتغيرات",
+          "Clears all variables"
+        ]
+      ],
+      "a": 0,
+      "w": [
+        "النقطتان : بتخفي الناتج، و ; بتظهره.",
+        "The colon hides the output; the semicolon shows it."
+      ]
+    },
+    {
+      "q": [
+        "شو بعمل هالأمر؟",
+        "What does this command do?"
+      ],
+      "c": "evalf(Pi, 40);",
+      "o": [
+        [
+          "π بدقة 40 خانة",
+          "Pi to 40 significant digits"
+        ],
+        [
+          "π بخانتين فقط",
+          "Pi to 2 digits"
+        ],
+        [
+          "π كرمز",
+          "Pi as a symbol"
+        ],
+        [
+          "خطأ",
+          "An error"
+        ]
+      ],
+      "a": 0,
+      "w": [
+        "الرقم الثاني هو عدد الخانات.",
+        "The second number is the number of digits."
+      ]
+    },
+    {
+      "q": [
+        "شو ناتج الأمر؟",
+        "What is the output?"
+      ],
+      "c": "f := cos(a*x/(2*Pi)):\nsubs(a = Pi, f);",
+      "o": [
+        "cos(x/2)",
+        "cos(Pi*x/2)",
+        "cos(x)",
+        "sin(x/2)"
+      ],
+      "a": 0,
+      "w": [
+        "بعد التعويض a = Pi بصير Pi*x/(2*Pi) = x/2.",
+        "After a = Pi, we get Pi*x/(2*Pi) = x/2."
+      ]
+    },
+    {
+      "q": [
+        "أي أمر يحتاج with(plots) قبله؟",
+        "Which command needs with(plots) first?"
+      ],
+      "c": "",
+      "o": [
+        "plot",
+        "display",
+        "diff",
+        "limit"
+      ],
+      "a": 1,
+      "w": [
+        "display و textplot لازم حزمة plots.",
+        "display and textplot need the plots package."
+      ]
+    },
+    {
+      "q": [
+        "كيف بنكتب sin^2(x) بالميبل؟",
+        "How do you write sin^2(x) in Maple?"
+      ],
+      "c": "",
+      "o": [
+        "sin^2(x)",
+        "sin(x)^2",
+        "sin^(2x)",
+        "(sin x)^2"
+      ],
+      "a": 1,
+      "w": [
+        "الأس بيجي بعد الزاوية: sin(x)^2.",
+        "The power goes after the argument: sin(x)^2."
+      ]
+    },
+    {
+      "q": [
+        "شو ناتج الأمر؟",
+        "What is the output?"
+      ],
+      "c": "limit(1/x, x = 0, right);",
+      "o": [
+        "0",
+        "-infinity",
+        "infinity",
+        "undefined"
+      ],
+      "a": 2,
+      "w": [
+        "من اليمين 1/x بيروح لـ +∞.",
+        "From the right, 1/x goes to +infinity."
+      ]
+    },
+    {
+      "q": [
+        "شو الخطأ بهالأمر؟",
+        "What is wrong with this command?"
+      ],
+      "c": "lim((x - 3)/(x - 1), x -> 3);",
+      "o": [
+        [
+          "lim لازم limit و -> لازم =",
+          "lim must be limit and -> must be ="
+        ],
+        [
+          "ما في خطأ",
+          "Nothing is wrong"
+        ],
+        [
+          "ناقص ; بس",
+          "Only a missing ;"
+        ],
+        [
+          "x لازم تكون كبيرة",
+          "x must be capital"
+        ]
+      ],
+      "a": 0,
+      "w": [
+        "الصيغة: limit(expr, x = x0).",
+        "The form is limit(expr, x = x0)."
+      ]
+    },
+    {
+      "q": [
+        "متى منستخدم fsolve؟",
+        "When do you use fsolve?"
+      ],
+      "c": "",
+      "o": [
+        [
+          "معادلة فيها خليط أسي ومثلثي",
+          "An equation mixing exponential and trig terms"
+        ],
+        [
+          "لتحليل كثير حدود",
+          "To factor a polynomial"
+        ],
+        [
+          "لرسم اقتران",
+          "To plot a function"
+        ],
+        [
+          "لإيجاد نهاية",
+          "To find a limit"
+        ]
+      ],
+      "a": 0,
+      "w": [
+        "Maple غالباً ما بحلها جبرياً، فنستخدم fsolve.",
+        "Maple usually cannot solve those algebraically, so we use fsolve."
+      ]
+    },
+    {
+      "q": [
+        "شو ناتج الأمر؟",
+        "What is the output?"
+      ],
+      "c": "numer((3*x^2 + 5)/(2*x - 1));",
+      "o": [
+        "2*x - 1",
+        "3*x^2 + 5",
+        "5",
+        "(3*x^2 + 5)/(2*x - 1)"
+      ],
+      "a": 1,
+      "w": [
+        "numer بيعطي البسط بس.",
+        "numer returns the numerator only."
+      ]
+    },
+    {
+      "q": [
+        "شو ناتج الأمر؟",
+        "What is the output?"
+      ],
+      "c": "evalc(Im(3 + 4*I));",
+      "o": [
+        "3",
+        "4",
+        "7",
+        "5"
+      ],
+      "a": 1,
+      "w": [
+        "الجزء التخيلي من 3 + 4i هو 4.",
+        "The imaginary part of 3 + 4i is 4."
+      ]
+    },
+    {
+      "q": [
+        "أي حزمة لازم تحملها قبل leftsum؟",
+        "Which package must be loaded before leftsum?"
+      ],
+      "c": "",
+      "o": [
+        "student",
+        "plots",
+        "stats",
+        "linalg"
+      ],
+      "a": 0,
+      "w": [
+        "with(student): للـ leftsum و rightsum و leftbox و rightbox و completesquare و changevar.",
+        "with(student): is needed for leftsum, rightsum, leftbox, rightbox, completesquare and changevar."
+      ]
+    },
+    {
+      "q": [
+        "f(x) = x^3 متزايد على [0, 1]. شو نوع تقدير leftsum؟",
+        "f(x) = x^3 is increasing on [0, 1]. What kind of estimate is leftsum?"
+      ],
+      "c": "",
+      "o": [
+        [
+          "تقدير أقل (under)",
+          "Under-estimate"
+        ],
+        [
+          "تقدير أكبر (over)",
+          "Over-estimate"
+        ],
+        [
+          "القيمة الدقيقة",
+          "The exact value"
+        ],
+        [
+          "ما بنعرف",
+          "Cannot be known"
+        ]
+      ],
+      "a": 0,
+      "w": [
+        "المستطيلات اليسرى تحت المنحنى، فالمجموع أقل من المساحة.",
+        "Left rectangles lie under the curve, so the sum is smaller than the area."
+      ]
+    },
+    {
+      "q": [
+        "شو بعمل الأمر؟",
+        "What does this command do?"
+      ],
+      "c": "Int(x^2, x = 0..1);",
+      "o": [
+        [
+          "بيحسب التكامل",
+          "Evaluates the integral"
+        ],
+        [
+          "بيعرض التكامل بدون حساب",
+          "Displays the integral without evaluating"
+        ],
+        [
+          "بيعطي خطأ",
+          "Gives an error"
+        ],
+        [
+          "بيشتق",
+          "Differentiates"
+        ]
+      ],
+      "a": 1,
+      "w": [
+        "Int بحرف كبير للعرض فقط، و value بتحسبه.",
+        "Capital Int only displays; value evaluates it."
+      ]
+    },
+    {
+      "q": [
+        "شو بعمل convert(T, polynom)؟",
+        "What does convert(T, polynom) do?"
+      ],
+      "c": "",
+      "o": [
+        [
+          "بيحذف حد الخطأ O(...)",
+          "Removes the error term O(...)"
+        ],
+        [
+          "بيرسم T",
+          "Plots T"
+        ],
+        [
+          "بيشتق T",
+          "Differentiates T"
+        ],
+        [
+          "بيكامل T",
+          "Integrates T"
+        ]
+      ],
+      "a": 0,
+      "w": [
+        "بيحول سلسلة تايلور لكثير حدود.",
+        "It turns a Taylor series into a polynomial."
+      ]
+    },
+    {
+      "q": [
+        "شو ناتج الأمر؟",
+        "What is the output?"
+      ],
+      "c": "diff(sin(x), x$3);",
+      "o": [
+        "cos(x)",
+        "-cos(x)",
+        "-sin(x)",
+        "sin(x)"
+      ],
+      "a": 1,
+      "w": [
+        "sin ← cos ← -sin ← -cos.",
+        "sin, then cos, then -sin, then -cos."
+      ]
+    },
+    {
+      "q": [
+        "شو ناتج الأمر؟",
+        "What is the output?"
+      ],
+      "c": "isprime(17);",
+      "o": [
+        "true",
+        "false",
+        "17",
+        "error"
+      ],
+      "a": 0,
+      "w": [
+        "17 عدد أولي.",
+        "17 is prime."
+      ]
+    },
+    {
+      "q": [
+        "Maple رجّع التكامل نفسه بدون حل. أي أمر بيجبره يعطي قيمة عددية؟",
+        "Maple returned the integral unevaluated. Which command forces a numerical value?"
+      ],
+      "c": "int(exp(x^2)/(x^2 + 1), x = 0..1);",
+      "o": [
+        "evalf(int(...))",
+        "value(...)",
+        "Int(...)",
+        "simplify(...)"
+      ],
+      "a": 0,
+      "w": [
+        "evalf بيحول لقيمة عشرية تقريبية.",
+        "evalf gives a decimal approximation."
+      ]
+    },
+    {
+      "q": [
+        "شو ناتج الأمر؟",
+        "What is the output?"
+      ],
+      "c": "nextprime(10);",
+      "o": [
+        "11",
+        "13",
+        "12",
+        "17"
+      ],
+      "a": 0,
+      "w": [
+        "أول عدد أولي بعد 10 هو 11.",
+        "The first prime after 10 is 11."
+      ]
+    },
+    {
+      "q": [
+        "أي حلقة مكتوبة صح؟",
+        "Which loop is written correctly?"
+      ],
+      "c": "",
+      "o": [
+        "for i from 1 to 5 do\n  print(i^2);\nend do;",
+        "for i from 1 to 5\n  print(i^2);\nend;",
+        "for i = 1 to 5 do\n  print(i^2);\nend do;",
+        "for i from 1 to 5 do\n  print(i^2);\nend;"
+      ],
+      "a": 0,
+      "w": [
+        "لازم do بالسطر الأول و end do; بالنهاية.",
+        "You need do on the first line and end do; at the end."
+      ]
+    },
+    {
+      "q": [
+        "كيف بنولد رقم عشوائي من 1 إلى 1000؟",
+        "How do you generate a random integer from 1 to 1000?"
+      ],
+      "c": "",
+      "o": [
+        "rand(1..1000);",
+        "rand(1..1000)();",
+        "rand[1..1000]",
+        "random(1..1000)"
+      ],
+      "a": 1,
+      "w": [
+        "القوسين الفاضيين () إجباريين.",
+        "The empty parentheses () are required."
+      ]
+    },
+    {
+      "q": [
+        "شو ناتج الأمر؟",
+        "What is the output?"
+      ],
+      "c": "convert((7*x + 3)/(x^2 + 3*x + 2), parfrac, x);",
+      "o": [
+        "11/(x + 2) - 4/(x + 1)",
+        "4/(x + 2) - 11/(x + 1)",
+        "7/(x + 1) + 3/(x + 2)",
+        "11/(x + 1) - 4/(x + 2)"
+      ],
+      "a": 0,
+      "w": [
+        "بالتفكيك: A/(x+1) + B/(x+2) مع A = -4 و B = 11.",
+        "Decomposing gives A/(x+1) + B/(x+2) with A = -4 and B = 11."
+      ]
+    }
+  ],
+  "library": [
+    {
+      "f": "assets/library/math291-lab1.pdf",
+      "img": "assets/library/math291-lab1.webp",
+      "tag": [
+        "لاب 1",
+        "Lab 1"
+      ],
+      "pg": 5,
+      "sz": "0.3 MB",
+      "t": [
+        "اللاب 1: قواعد الكتابة والأوامر الأساسية والرسم",
+        "Lab 1: Maple syntax, core commands and plotting"
+      ],
+      "d": [
+        "القواعد الذهبية للكتابة، الثوابت والاقترانات، evalf و Digits، subs، diff و collect، eval، والرسم مع textplot و display.",
+        "Golden syntax rules, constants and functions, evalf and Digits, subs, diff and collect, eval, and plotting with textplot and display."
+      ]
+    },
+    {
+      "f": "assets/library/math291-lab2.pdf",
+      "img": "assets/library/math291-lab2.webp",
+      "tag": [
+        "لاب 2",
+        "Lab 2"
+      ],
+      "pg": 6,
+      "sz": "0.4 MB",
+      "t": [
+        "اللاب 2: النهايات، الجبر، fsolve، piecewise والأعداد المركبة",
+        "Lab 2: Limits, algebra, fsolve, piecewise and complex numbers"
+      ],
+      "d": [
+        "limit بأشكاله، simplify و numer و denom و factor، الحل العددي بـ fsolve، الاقترانات المتشعبة، و evalc.",
+        "All forms of limit, simplify, numer, denom and factor, numerical solving with fsolve, piecewise functions, and evalc."
+      ]
+    },
+    {
+      "f": "assets/library/math291-lab3.pdf",
+      "img": "assets/library/math291-lab3.webp",
+      "tag": [
+        "لاب 3",
+        "Lab 3"
+      ],
+      "pg": 8,
+      "sz": "0.5 MB",
+      "t": [
+        "اللاب 3: تايلور، التكامل، ريمان وإكمال المربع",
+        "Lab 3: Taylor series, integration, Riemann sums and completing the square"
+      ],
+      "d": [
+        "taylor و expand و convert، int و Int، leftbox و rightbox و leftsum و rightsum مع قاعدة under / over، و completesquare.",
+        "taylor, expand and convert, int and Int, leftbox, rightbox, leftsum and rightsum with the under / over rule, and completesquare."
+      ]
+    },
+    {
+      "f": "assets/library/math291-lab4.pdf",
+      "img": "assets/library/math291-lab4.webp",
+      "tag": [
+        "لاب 4",
+        "Lab 4"
+      ],
+      "pg": 12,
+      "sz": "0.2 MB",
+      "t": [
+        "اللاب 4: البرمجة في Maple (المصفوفات، if، for، while)",
+        "Lab 4: Programming in Maple (arrays, if, for, while)"
+      ],
+      "d": [
+        "أهم لاب بمادة الميد: array و eval، isprime و rand و nextprime، lprint و nops و op، الجمل الشرطية، حلقات for و while، وأسئلة تتبع محلولة.",
+        "The most important lab for the midterm: array and eval, isprime, rand and nextprime, lprint, nops and op, if statements, for and while loops, and solved tracing questions."
+      ]
+    },
+    {
+      "f": "assets/library/math291-midterm-review.pdf",
+      "img": "assets/library/math291-midterm-review.webp",
+      "tag": [
+        "مراجعة",
+        "Review"
+      ],
+      "pg": 13,
+      "sz": "0.7 MB",
+      "t": [
+        "مراجعة مادة الميد كاملة",
+        "Full midterm review"
+      ],
+      "d": [
+        "أسئلة اكتب الناتج، اكتشف الخطأ، أسئلة سنوات، برامج التتبع (for و while و if)، والفخاخ الذهبية للامتحان.",
+        "Write-the-result and find-the-error questions, past-exam questions, tracing programs (for, while, if) and the key exam traps."
+      ]
+    },
+    {
+      "f": "assets/library/math291-quiz1-notes.pdf",
+      "img": "assets/library/math291-quiz1-notes.webp",
+      "tag": [
+        "بخط اليد",
+        "Handwritten"
+      ],
+      "pg": 22,
+      "sz": "11.3 MB",
+      "t": [
+        "الملاحظات بخط اليد (القواعد الذهبية ولاب 1–4)",
+        "Handwritten lecture notes (Golden rules & Labs 1–4)"
+      ],
+      "d": [
+        "شرح المحاضرات وحل أسئلة السلايدات بخط اليد مع الفورم والأمثلة والشروط.",
+        "Handwritten lecture notes with slide questions solved step by step, syntax forms and examples."
+      ]
+    }
+  ],
+  "cmds": [
+    {
+      "n": ":=",
+      "l": 1,
+      "p": "",
+      "k": "اسناد تعريف تخزين assignment assign define",
+      "d": [
+        "الإسناد: بيخزّن قيمة أو اقتران أو معادلة باسم عشان تستخدمه بعدين.",
+        "Assignment: stores a value, expression or equation under a name for later use."
+      ],
+      "f": [
+        [
+          "name := expr;",
+          "يخزّن expr بالاسم name",
+          "Stores expr under the name name"
+        ]
+      ],
+      "e": [
+        "f := x^2 + 1;\nsubs(x = 2, f);",
+        "f := x^2 + 1\n5",
+        "",
+        ""
+      ],
+      "m": [
+        [
+          "f = x^2 + 1;",
+          "f := x^2 + 1;",
+          "الرمز = لحاله بيكتب معادلة وما بيخزّن إشي. للتخزين لازم :=",
+          "A plain = writes an equation and stores nothing. Use := to assign."
+        ],
+        [
+          "f : = x^2;",
+          "f := x^2;",
+          "ممنوع فراغ بين : و =",
+          "No space is allowed between : and ="
+        ]
+      ]
+    },
+    {
+      "n": "; :",
+      "l": 1,
+      "p": "",
+      "k": "فاصلة منقوطة نقطتين اخفاء الناتج اظهار semicolon colon terminator hide output",
+      "d": [
+        "نهاية السطر: ; بتنفّذ وبتعرض الناتج، و : بتنفّذ بدون ما تعرض الناتج.",
+        "Statement terminators: ; runs and shows the result, : runs silently."
+      ],
+      "f": [
+        [
+          "expr;",
+          "تنفيذ مع عرض الناتج",
+          "Run and display the output"
+        ],
+        [
+          "expr:",
+          "تنفيذ مع إخفاء الناتج",
+          "Run and hide the output"
+        ]
+      ],
+      "e": [
+        "a := 5:\nb := a + 2;",
+        "b := 7",
+        "السطر الأول تنفّذ بس ما انعرض لأنه منتهي بـ :",
+        "The first line ran but was not shown because it ends with :"
+      ],
+      "m": [
+        [
+          "evalf(Pi)",
+          "evalf(Pi);",
+          "كل أمر لازم ينتهي بـ ; أو :",
+          "Every command must end with ; or :"
+        ]
+      ]
+    },
+    {
+      "n": "* ^",
+      "l": 1,
+      "p": "",
+      "k": "ضرب اس قوة جذر multiplication power exponent caret",
+      "d": [
+        "الضرب لازم يكون صريح بـ * ، والأس بـ ^ بعد الأساس.",
+        "Multiplication must be explicit with *, and powers use ^ after the base."
+      ],
+      "f": [
+        [
+          "3*x",
+          "3 ضرب x",
+          "3 times x"
+        ],
+        [
+          "x^2",
+          "x تربيع",
+          "x squared"
+        ],
+        [
+          "x^(m/n)",
+          "أس كسري: لازم أقواس حول الكسر",
+          "Fractional power: brackets around the fraction are required"
+        ]
+      ],
+      "e": [
+        "expand(3*x*(x + 2)^2);",
+        "3*x^3 + 12*x^2 + 12*x",
+        "",
+        ""
+      ],
+      "m": [
+        [
+          "3x + 2;",
+          "3*x + 2;",
+          "ما في ضرب ضمني بالميبل، لازم *",
+          "Maple has no implicit multiplication; you need *"
+        ],
+        [
+          "3.x",
+          "3*x",
+          "النقطة مش علامة ضرب",
+          "A dot is not a multiplication sign"
+        ],
+        [
+          "x^1/2",
+          "x^(1/2)",
+          "بدون أقواس Maple بيفهمها (x^1)/2 يعني x/2",
+          "Without brackets Maple reads it as (x^1)/2, which is x/2"
+        ]
+      ]
+    },
+    {
+      "n": "Pi · exp(1) · I · infinity",
+      "l": 1,
+      "p": "",
+      "k": "ثوابت باي العدد e التخيلي لانهائي constants pi e imaginary infinity",
+      "d": [
+        "الثوابت المهمة: Pi للعدد π، و exp(1) للعدد e، و I للوحدة التخيلية، و infinity للمالانهاية.",
+        "Key constants: Pi for π, exp(1) for e, I for the imaginary unit, and infinity."
+      ],
+      "f": [
+        [
+          "Pi",
+          "π (حرف P كبير إجباري)",
+          "π (capital P is required)"
+        ],
+        [
+          "exp(1)",
+          "العدد e",
+          "The number e"
+        ],
+        [
+          "exp(x)",
+          "e^x",
+          "e^x"
+        ],
+        [
+          "I",
+          "الوحدة التخيلية (حرف كبير)",
+          "Imaginary unit (capital letter)"
+        ],
+        [
+          "infinity",
+          "∞ بحروف صغيرة",
+          "∞ in lowercase"
+        ]
+      ],
+      "e": [
+        "evalf(exp(1));",
+        "2.718281828",
+        "",
+        ""
+      ],
+      "m": [
+        [
+          "evalf(pi);",
+          "evalf(Pi);",
+          "pi بحرف صغير مجرد رمز عادي، فما بيطلع 3.14",
+          "Lowercase pi is just a symbol, so you do not get 3.14"
+        ],
+        [
+          "e^x",
+          "exp(x)",
+          "ما بنكتب الحرف e لحاله",
+          "Do not type the letter e on its own"
+        ],
+        [
+          "3 + 4*i",
+          "3 + 4*I",
+          "i صغيرة مجرد متغير",
+          "A lowercase i is just a variable"
+        ]
+      ]
+    },
+    {
+      "n": "sqrt · abs · ln · log10 · sin · arcsin",
+      "l": 1,
+      "p": "",
+      "k": "اقترانات جذر قيمة مطلقة لوغاريتم مثلثية عكسية functions sqrt abs ln log log10 sin cos tan sec csc cot arcsin arccos arctan",
+      "d": [
+        "الاقترانات الجاهزة كلها بحروف صغيرة. العكسية المثلثية بنزيد عليها arc. و log(x) بالميبل هو ln.",
+        "Built-in functions are all lowercase. Inverse trig functions add the prefix arc. log(x) in Maple is ln."
+      ],
+      "f": [
+        [
+          "sqrt(x)",
+          "الجذر التربيعي",
+          "Square root"
+        ],
+        [
+          "abs(x)",
+          "القيمة المطلقة |x|",
+          "Absolute value |x|"
+        ],
+        [
+          "ln(x)  /  log10(x)",
+          "لوغاريتم طبيعي / للأساس 10",
+          "Natural log / base-10 log"
+        ],
+        [
+          "sin(x), cos(x), tan(x), sec(x), csc(x), cot(x)",
+          "الاقترانات المثلثية",
+          "Trig functions"
+        ],
+        [
+          "arcsin(x), arccos(x), arctan(x)",
+          "العكسية المثلثية",
+          "Inverse trig functions"
+        ],
+        [
+          "sin(x)^2",
+          "sin²(x): الأس بعد الزاوية",
+          "sin²(x): the power goes after the argument"
+        ]
+      ],
+      "e": [
+        "sqrt(16) + abs(-3);",
+        "7",
+        "",
+        ""
+      ],
+      "m": [
+        [
+          "sin^2(x)",
+          "sin(x)^2",
+          "الأس للاقتران المثلثي بيكتب بعد الزاوية",
+          "The power of a trig function goes after the argument"
+        ],
+        [
+          "sin^-1(x)",
+          "arcsin(x)",
+          "الاقتران العكسي بيكتب arc + الاسم",
+          "Inverse functions are written arc + name"
+        ],
+        [
+          "Sin(x)",
+          "sin(x)",
+          "الاقترانات بحروف صغيرة",
+          "Function names are lowercase"
+        ],
+        [
+          "sin x",
+          "sin(x)",
+          "الأقواس إجبارية",
+          "Brackets are required"
+        ]
+      ]
+    },
+    {
+      "n": "%",
+      "l": 1,
+      "p": "",
+      "k": "ديتو اخر ناتج ditto last result percent",
+      "d": [
+        "الرمز % بيستدعي آخر ناتج حسبه Maple.",
+        "The ditto operator % recalls the most recently computed result."
+      ],
+      "f": [
+        [
+          "%",
+          "آخر ناتج",
+          "The last result"
+        ]
+      ],
+      "e": [
+        "expand((x + 1)^2);\nfactor(%);",
+        "x^2 + 2*x + 1\n(x + 1)^2",
+        "",
+        ""
+      ],
+      "m": [
+        [
+          "",
+          "",
+          "% بترجع آخر ناتج تنفّذ فعلياً، مش السطر اللي فوقه بالورقة. إذا نفّذت الأوامر بترتيب مختلف بتطلع نتيجة غلط.",
+          "% returns the last result actually executed, not the line above it on the page. Running commands out of order gives a wrong result."
+        ]
+      ]
+    },
+    {
+      "n": "evalf",
+      "l": 1,
+      "p": "",
+      "k": "تقريب عشري قيمة عددية دقة خانات decimal float numerical approximation",
+      "d": [
+        "بيحوّل الناتج الدقيق (كسور، جذور، π) لقيمة عشرية تقريبية.",
+        "Converts an exact result (fractions, radicals, π) into a decimal approximation."
+      ],
+      "f": [
+        [
+          "evalf(expr);",
+          "دقة افتراضية 10 خانات",
+          "Default precision of 10 significant digits"
+        ],
+        [
+          "evalf(expr, n);",
+          "دقة n خانة لهالأمر بس",
+          "n significant digits for this command only"
+        ]
+      ],
+      "e": [
+        "evalf(Pi);\nevalf(Pi, 15);",
+        "3.141592654\n3.14159265358979",
+        "",
+        ""
+      ],
+      "m": [
+        [
+          "evalf(pi);",
+          "evalf(Pi);",
+          "لازم Pi بحرف كبير",
+          "Pi needs a capital P"
+        ],
+        [
+          "evalf(Pi 40);",
+          "evalf(Pi, 40);",
+          "نقصت الفاصلة بين المدخلات",
+          "The comma between the arguments is missing"
+        ],
+        [
+          "Evalf(Pi);",
+          "evalf(Pi);",
+          "اسم الأمر بحروف صغيرة",
+          "The command name is lowercase"
+        ]
+      ]
+    },
+    {
+      "n": "Digits",
+      "l": 1,
+      "p": "",
+      "k": "دقة عامة خانات precision global digits",
+      "d": [
+        "بيغيّر الدقة لكل الحسابات العشرية اللي بعده (مش لأمر واحد بس).",
+        "Changes the precision of every later floating-point calculation (not just one command)."
+      ],
+      "f": [
+        [
+          "Digits := n;",
+          "الدقة = n خانة (D كبيرة)",
+          "Precision = n digits (capital D)"
+        ],
+        [
+          "Digits := 10;",
+          "رجوع للدقة الافتراضية",
+          "Back to the default precision"
+        ]
+      ],
+      "e": [
+        "Digits := 50:\nevalf(sqrt(2));\nDigits := 10:",
+        "1.4142135623730950488016887242096980785696718753769",
+        "evalf(Pi, 100) بتأثر على هالأمر بس، أما Digits := 100 بتأثر على كل اللي بعدها.",
+        "evalf(Pi, 100) affects that command only, while Digits := 100 affects everything after it."
+      ],
+      "m": [
+        [
+          "Digits = 20;",
+          "Digits := 20;",
+          "للإسناد بنستخدم := مش =",
+          "Assignment uses :=, not ="
+        ],
+        [
+          "digits := 20;",
+          "Digits := 20;",
+          "لازم D كبيرة، وإلا بتعرّف متغير جديد وما بتتغير الدقة",
+          "D must be capital; otherwise you create a new variable and the precision does not change"
+        ]
+      ]
+    },
+    {
+      "n": "subs",
+      "l": 1,
+      "p": "",
+      "k": "تعويض استبدال substitute substitution replace",
+      "d": [
+        "بيعوّض متغير أو جزء من تعبير بقيمة أو بتعبير ثاني (مطابقة شكلية).",
+        "Replaces a variable or sub-expression with a value or another expression (structural matching)."
+      ],
+      "f": [
+        [
+          "subs(x = a, expr);",
+          "عوّض x بـ a داخل expr",
+          "Replace x with a inside expr"
+        ],
+        [
+          "subs(x = a, y = b, expr);",
+          "أكثر من تعويض مرة وحدة",
+          "Several substitutions at once"
+        ]
+      ],
+      "e": [
+        "f := cos(a*x/(2*Pi)):\nsubs(a = Pi/3, f);\nsubs(a = Pi/3, x = Pi, f);",
+        "cos(x/6)\ncos(Pi/6)",
+        "",
+        ""
+      ],
+      "m": [
+        [
+          "sub(a = Pi/3, f);",
+          "subs(a = Pi/3, f);",
+          "اسم الأمر subs بحرف s بالآخر",
+          "The command is subs, with an s at the end"
+        ],
+        [
+          "subs(a := Pi/3, f);",
+          "subs(a = Pi/3, f);",
+          "داخل subs بنستخدم = مش :=",
+          "Inside subs use =, not :="
+        ],
+        [
+          "subs(f, x = 2);",
+          "subs(x = 2, f);",
+          "التعويض أولاً والتعبير آخر إشي",
+          "The substitution comes first and the expression last"
+        ],
+        [
+          "subs(a + b = y, (a + b + c)^3);",
+          "subs(a = y - b, (a + b + c)^3);",
+          "subs بيدوّر على الشكل حرفياً. (a + b) مش موجودة ككتلة داخل a + b + c فما بيتغير إشي.",
+          "subs matches structure literally. (a + b) is not a block inside a + b + c, so nothing changes."
+        ]
+      ]
+    },
+    {
+      "n": "eval",
+      "l": 1,
+      "p": "",
+      "k": "اجبار الحساب قيمة دقيقة evaluate force exact",
+      "d": [
+        "بيجبر Maple يكمّل الحساب بعد subs ويعطي قيمة دقيقة (مش عشرية). وكمان بنستخدمه لعرض محتوى المصفوفة.",
+        "Forces Maple to finish evaluating after subs and give an exact (not decimal) value. Also used to show the contents of an array."
+      ],
+      "f": [
+        [
+          "eval(expr);",
+          "قيمة دقيقة: كسور وجذور و π",
+          "Exact value: fractions, radicals, π"
+        ],
+        [
+          "eval(%);",
+          "احسب آخر ناتج",
+          "Evaluate the last result"
+        ],
+        [
+          "eval(A);",
+          "اعرض عناصر المصفوفة A",
+          "Show the elements of array A"
+        ]
+      ],
+      "e": [
+        "subs(x = Pi/6, sin(x));\neval(%);",
+        "sin(Pi/6)\n1/2",
+        "eval بتعطي 1/2 بالضبط، أما evalf بتعطي 0.5000000000",
+        "eval gives exactly 1/2, while evalf gives 0.5000000000"
+      ],
+      "m": [
+        [
+          "evalf(%);   # exact value wanted",
+          "eval(%);",
+          "إذا السؤال بدو قيمة دقيقة استخدم eval مش evalf",
+          "If the question asks for an exact value use eval, not evalf"
+        ]
+      ]
+    },
+    {
+      "n": "diff",
+      "l": 1,
+      "p": "",
+      "k": "اشتقاق مشتقة تفاضل derivative differentiate",
+      "d": [
+        "بيشتق الاقتران بالنسبة لمتغير، لأي رتبة.",
+        "Differentiates a function with respect to a variable, to any order."
+      ],
+      "f": [
+        [
+          "diff(f, x);",
+          "المشتقة الأولى",
+          "First derivative"
+        ],
+        [
+          "diff(f, x, x);",
+          "المشتقة الثانية",
+          "Second derivative"
+        ],
+        [
+          "diff(f, x$2);",
+          "المشتقة الثانية (شكل ثاني)",
+          "Second derivative (another form)"
+        ],
+        [
+          "diff(f, x$n);",
+          "المشتقة من الرتبة n",
+          "nth derivative"
+        ]
+      ],
+      "e": [
+        "diff(sin(x), x);\ndiff(sin(x), x$3);",
+        "cos(x)\n-cos(x)",
+        "",
+        ""
+      ],
+      "m": [
+        [
+          "diff(sin(x), x, 3);",
+          "diff(sin(x), x$3);",
+          "الرتبة بتنكتب x$3 مش x, 3",
+          "The order is written x$3, not x, 3"
+        ],
+        [
+          "diff(r, theta 3$);",
+          "diff(r, theta$3);",
+          "الرمز $ بيجي مباشرة بعد المتغير",
+          "The $ sign comes right after the variable"
+        ],
+        [
+          "diff(x^2);",
+          "diff(x^2, x);",
+          "لازم تحدد المتغير",
+          "You must name the variable"
+        ],
+        [
+          "Diff(x^2, x);",
+          "diff(x^2, x);",
+          "Diff بحرف كبير بتعرض المشتقة بس وما بتحسبها",
+          "Capital Diff only displays the derivative; it does not compute it"
+        ]
+      ]
+    },
+    {
+      "n": "collect",
+      "l": 1,
+      "p": "",
+      "k": "تجميع الحدود جمع collect group terms",
+      "d": [
+        "بيجمع الحدود المتشابهة حسب متغير أو اقتران معيّن (بتحدده إنت).",
+        "Groups like terms with respect to a variable or function you choose."
+      ],
+      "f": [
+        [
+          "collect(expr, x);",
+          "جمّع حسب x",
+          "Group by x"
+        ],
+        [
+          "collect(expr, sin(3*x));",
+          "جمّع حسب sin(3x)",
+          "Group by sin(3x)"
+        ]
+      ],
+      "e": [
+        "collect(a*x + b*x + x^2, x);",
+        "x^2 + (a + b)*x",
+        "",
+        ""
+      ],
+      "m": [
+        [
+          "collect(a*x + b*x);",
+          "collect(a*x + b*x, x);",
+          "لازم تحدد على شو بدك تجمّع",
+          "You must say what to group by"
+        ]
+      ]
+    },
+    {
+      "n": "plot",
+      "l": 1,
+      "p": "",
+      "k": "رسم رسمة منحنى عنوان لون سماكة اكثر من اقتران plot graph title color thickness xtickmarks range",
+      "d": [
+        "بيرسم اقتران أو أكثر على فترة. ما بحتاج أي حزمة.",
+        "Plots one or more functions on an interval. No package needed."
+      ],
+      "f": [
+        [
+          "plot(f, x = a..b);",
+          "رسم f على [a, b]",
+          "Plot f on [a, b]"
+        ],
+        [
+          "plot(f, x = a..b, title = \"...\");",
+          "مع عنوان",
+          "With a title"
+        ],
+        [
+          "plot([f, g], x = a..b);",
+          "اقترانين على نفس الرسمة",
+          "Two functions on one graph"
+        ],
+        [
+          "plot([f, g], x = a..b, y = c..d);",
+          "مع تحديد مدى y",
+          "With a y range"
+        ],
+        [
+          "plot([f, g], x = a..b, color = [black, red]);",
+          "لون لكل اقتران",
+          "A colour for each function"
+        ],
+        [
+          "plot(f, x = a..b, thickness = n);",
+          "سماكة الخط",
+          "Line thickness"
+        ],
+        [
+          "plot(f, x = a..b, xtickmarks = n);",
+          "عدد التدريجات على محور x",
+          "Number of tick marks on the x-axis"
+        ]
+      ],
+      "e": [
+        "f := x^3 - 3*x:\nplot([f, diff(f, x)], x = -3..3);",
+        [
+          "رسمة فيها f(x) ومشتقتها مع بعض على [-3, 3]",
+          "A graph of f(x) and its derivative together on [-3, 3]"
+        ],
+        "",
+        ""
+      ],
+      "m": [
+        [
+          "plot((g, x), x := 0..1);",
+          "plot([g, x], x = 0..1);",
+          "لاقترانين بنستخدم أقواس مربعة [ ]، والفترة بـ = مش :=",
+          "Use square brackets [ ] for two functions, and = (not :=) for the range"
+        ],
+        [
+          "plot(sin(x), x = 0-Pi);",
+          "plot(sin(x), x = 0..Pi);",
+          "الفترة بتنكتب بنقطتين ..",
+          "A range is written with two dots .."
+        ],
+        [
+          "plot(x^2, x = 0..1, title = my plot);",
+          "plot(x^2, x = 0..1, title = \"my plot\");",
+          "العنوان نص فلازم بين علامتي تنصيص",
+          "The title is text, so it needs double quotes"
+        ]
+      ]
+    },
+    {
+      "n": "polar plot",
+      "l": 1,
+      "p": "",
+      "k": "رسم قطبي قطبية polar coords theta",
+      "d": [
+        "بيرسم اقتران بالإحداثيات القطبية r(θ).",
+        "Plots a function in polar coordinates r(θ)."
+      ],
+      "f": [
+        [
+          "plot([r, theta, theta = a..b], coords = polar);",
+          "الصيغة المعتمدة بالمادة",
+          "The form used in the course"
+        ]
+      ],
+      "e": [
+        "plot([cos(3*theta), theta, theta = 0..2*Pi], coords = polar);",
+        [
+          "رسمة وردة بثلاث بتلات",
+          "A three-petal rose"
+        ],
+        "",
+        ""
+      ],
+      "m": [
+        [
+          "plot([cos(3*theta), theta, theta = 0..2*Pi]);",
+          "plot([cos(3*theta), theta, theta = 0..2*Pi], coords = polar);",
+          "بدون coords = polar بتنرسم كرسم عادي مش قطبي",
+          "Without coords = polar it is drawn as an ordinary plot, not polar"
+        ],
+        [
+          "plot([cos(3*t), theta, theta = 0..2*Pi], coords = polar);",
+          "plot([cos(3*theta), theta, theta = 0..2*Pi], coords = polar);",
+          "استخدم نفس اسم المتغير بكل مكان",
+          "Use the same variable name everywhere"
+        ]
+      ]
+    },
+    {
+      "n": "with(plots)",
+      "l": 1,
+      "p": "plots",
+      "k": "حزمة الرسم package plots load",
+      "d": [
+        "بيحمّل حزمة plots. لازم قبل textplot و display.",
+        "Loads the plots package. Required before textplot and display."
+      ],
+      "f": [
+        [
+          "with(plots):",
+          "تحميل الحزمة (: عشان ما تطبع قائمة الأوامر)",
+          "Load the package (: so the command list is not printed)"
+        ]
+      ],
+      "e": [
+        "with(plots):",
+        [
+          "(ما في ناتج ظاهر)",
+          "(no visible output)"
+        ],
+        "",
+        ""
+      ],
+      "m": [
+        [
+          "with(plot):",
+          "with(plots):",
+          "اسم الحزمة plots بحرف s",
+          "The package name is plots, with an s"
+        ],
+        [
+          "With(plots):",
+          "with(plots):",
+          "with بحروف صغيرة",
+          "with is lowercase"
+        ]
+      ]
+    },
+    {
+      "n": "textplot",
+      "l": 1,
+      "p": "plots",
+      "k": "نص على الرسمة كتابة عنوان نقطة text label",
+      "d": [
+        "بيحط نص عند نقطة (a, b) على الرسمة.",
+        "Places text at the point (a, b) on a graph."
+      ],
+      "f": [
+        [
+          "textplot([a, b, \"text\"]);",
+          "النص بين علامتي تنصيص داخل أقواس مربعة",
+          "Text in double quotes inside square brackets"
+        ]
+      ],
+      "e": [
+        "with(plots):\nP1 := plot(x^2, x = -2..2):\nP2 := textplot([1, 1, \"my plot\"]):\ndisplay([P1, P2]);",
+        [
+          "رسمة x^2 على [-2, 2] والنص \"my plot\" عند (1, 1)",
+          "x^2 on [-2, 2] with the text \"my plot\" at (1, 1)"
+        ],
+        "",
+        ""
+      ],
+      "m": [
+        [
+          "textplot(1, 2, \"my point\");",
+          "textplot([1, 2, \"my point\"]);",
+          "نقصت الأقواس المربعة [ ]",
+          "The square brackets [ ] are missing"
+        ],
+        [
+          "textplot([1, 2, my point]);",
+          "textplot([1, 2, \"my point\"]);",
+          "النص لازم بين علامتي تنصيص",
+          "Text must be in double quotes"
+        ]
+      ]
+    },
+    {
+      "n": "display",
+      "l": 1,
+      "p": "plots",
+      "k": "عرض دمج رسمات مع بعض combine plots",
+      "d": [
+        "بيعرض أكثر من رسمة محفوظة (P1, P2...) على نفس الرسمة.",
+        "Shows several stored plots (P1, P2, ...) on the same graph."
+      ],
+      "f": [
+        [
+          "display([P1, P2]);",
+          "دمج الرسمتين",
+          "Combine the two plots"
+        ]
+      ],
+      "e": [
+        "with(plots):\nP1 := plot(x*exp(-x), x = 0..5):\nP2 := textplot([3.5, 0.2, \"Plot of x*e^(-x)\"]):\ndisplay([P1, P2]);",
+        [
+          "الرسمة والنص مع بعض",
+          "The plot and the text together"
+        ],
+        "",
+        ""
+      ],
+      "m": [
+        [
+          "P1 := plot(x^2, x = 0..1):\ndisplay(P1);",
+          "with(plots):\nP1 := plot(x^2, x = 0..1):\ndisplay(P1);",
+          "display ما بشتغل قبل with(plots):",
+          "display does not work before with(plots):"
+        ],
+        [
+          "P1 = plot(x^2, x = 0..1):",
+          "P1 := plot(x^2, x = 0..1):",
+          "لتخزين الرسمة بنستخدم :=",
+          "Use := to store the plot"
+        ]
+      ]
+    },
+    {
+      "n": "limit",
+      "l": 2,
+      "p": "",
+      "k": "نهاية نهايات يمين يسار lim limit right left",
+      "d": [
+        "بيحسب النهاية عند نقطة، من الجهتين أو من اليمين أو اليسار.",
+        "Computes a limit at a point, two-sided, from the right or from the left."
+      ],
+      "f": [
+        [
+          "limit(expr, x = x0);",
+          "نهاية من الجهتين",
+          "Two-sided limit"
+        ],
+        [
+          "limit(expr, x = x0, right);",
+          "نهاية من اليمين",
+          "Right-hand limit"
+        ],
+        [
+          "limit(expr, x = x0, left);",
+          "نهاية من اليسار",
+          "Left-hand limit"
+        ]
+      ],
+      "e": [
+        "limit((3*x - 9)/(x - 3), x = 3);\nlimit(1/x, x = 0, right);",
+        "3\ninfinity",
+        "",
+        ""
+      ],
+      "m": [
+        [
+          "lim((x - 3)/(x - 1), x -> 3);",
+          "limit((x - 3)/(x - 1), x = 3);",
+          "الأمر limit مش lim، والنقطة بـ = مش ->",
+          "The command is limit, not lim, and the point uses =, not ->"
+        ],
+        [
+          "limit(1/x, x = 0, from right);",
+          "limit(1/x, x = 0, right);",
+          "ما بنكتب from، بنكتب right بس",
+          "Do not write from; just right"
+        ],
+        [
+          "limit((x^2 - 4)/(x - 2), 2);",
+          "limit((x^2 - 4)/(x - 2), x = 2);",
+          "لازم تحدد المتغير x = 2",
+          "You must name the variable: x = 2"
+        ]
+      ]
+    },
+    {
+      "n": "simplify",
+      "l": 2,
+      "p": "",
+      "k": "تبسيط بسط simplify",
+      "d": [
+        "بيبسّط التعبير لأبسط شكل.",
+        "Simplifies an expression to its simplest form."
+      ],
+      "f": [
+        [
+          "simplify(expr);",
+          "تبسيط",
+          "Simplify"
+        ]
+      ],
+      "e": [
+        "simplify((x^2 - 1)/(x - 1));",
+        "x + 1",
+        "",
+        ""
+      ],
+      "m": [
+        [
+          "simplfy((x^2 - 1)/(x - 1));",
+          "simplify((x^2 - 1)/(x - 1));",
+          "أي غلط بالتهجئة بيخلي Maple يرجع الأمر مثل ما هو بدون حساب",
+          "Any spelling mistake makes Maple return the command unevaluated"
+        ]
+      ]
+    },
+    {
+      "n": "numer",
+      "l": 2,
+      "p": "",
+      "k": "البسط numerator",
+      "d": [
+        "بيرجع البسط بس.",
+        "Returns the numerator only."
+      ],
+      "f": [
+        [
+          "numer(expr);",
+          "البسط",
+          "The numerator"
+        ]
+      ],
+      "e": [
+        "numer((x^7 - 3*x^3 + 7)/(3*x^2 - 2));",
+        "x^7 - 3*x^3 + 7",
+        "",
+        ""
+      ],
+      "m": [
+        [
+          "numerator(h);",
+          "numer(h);",
+          "اسم الأمر numer مختصر",
+          "The command name is the short numer"
+        ]
+      ]
+    },
+    {
+      "n": "denom",
+      "l": 2,
+      "p": "",
+      "k": "المقام denominator",
+      "d": [
+        "بيرجع المقام بس.",
+        "Returns the denominator only."
+      ],
+      "f": [
+        [
+          "denom(expr);",
+          "المقام",
+          "The denominator"
+        ]
+      ],
+      "e": [
+        "denom((3*x^2 + 5)/(2*x - 1));",
+        "2*x - 1",
+        "",
+        ""
+      ],
+      "m": [
+        [
+          "denominator(h);",
+          "denom(h);",
+          "اسم الأمر denom مختصر",
+          "The command name is the short denom"
+        ]
+      ]
+    },
+    {
+      "n": "factor",
+      "l": 2,
+      "p": "",
+      "k": "تحليل عوامل factor factorise",
+      "d": [
+        "بيحلّل التعبير الجبري لعوامل.",
+        "Factors an algebraic expression."
+      ],
+      "f": [
+        [
+          "factor(expr);",
+          "تحليل لعوامل",
+          "Factor"
+        ]
+      ],
+      "e": [
+        "factor(x^2 - 1);\nH := (x^2 + 5*x + 6)/(x + 2):\nfactor(numer(H));",
+        "(x - 1)*(x + 1)\n(x + 2)*(x + 3)",
+        "",
+        ""
+      ],
+      "m": [
+        [
+          "Factor(x^2 - 1);",
+          "factor(x^2 - 1);",
+          "Factor بحرف كبير أمر ثاني ما بيحلّل مباشرة",
+          "Capital Factor is a different (inert) command and does not factor directly"
+        ],
+        [
+          "",
+          "",
+          "factor ما بيحلل لعوامل فيها جذور: factor(x^2 - 2) بيرجع x^2 - 2 مثل ما هو.",
+          "factor does not split into factors with radicals: factor(x^2 - 2) returns x^2 - 2 unchanged."
+        ]
+      ]
+    },
+    {
+      "n": "fsolve",
+      "l": 2,
+      "p": "",
+      "k": "حل عددي جذور معادلة fsolve solve numeric root",
+      "d": [
+        "بيحل المعادلة عددياً ويعطي جذور عشرية. بنستخدمه لما المعادلة فيها خليط أسي ومثلثي.",
+        "Solves an equation numerically and gives decimal roots. Used when the equation mixes exponential and trig terms."
+      ],
+      "f": [
+        [
+          "fsolve(equ, x);",
+          "حل عددي",
+          "Numerical solution"
+        ],
+        [
+          "fsolve(equ, x, x = a..b);",
+          "جذر داخل الفترة [a, b] (الصيغة المعتمدة بالمادة)",
+          "A root inside [a, b] (the course form)"
+        ],
+        [
+          "fsolve(equ, x = a..b);",
+          "نفس الشي بشكل أقصر",
+          "The same, in a shorter form"
+        ]
+      ],
+      "e": [
+        "fsolve(cos(x) = x);",
+        "0.7390851332",
+        "لعدة جذور: ارسم أول، واختار فترة منفصلة حول كل نقطة تقاطع مع محور x.",
+        "For several roots: plot first, then pick a separate interval around each x-intercept."
+      ],
+      "m": [
+        [
+          "fsolve(x^2 - 5*x + 6);",
+          "fsolve(x^2 - 5*x + 6 = 0, x);",
+          "الصيغة المعتمدة بالمادة: المعادلة كاملة (= 0) مع تحديد المتغير",
+          "The course form: the full equation (= 0) and the variable"
+        ],
+        [
+          "fsolve(sin(x) := x);",
+          "fsolve(sin(x) = x);",
+          "المعادلة بـ = مش :=",
+          "An equation uses =, not :="
+        ],
+        [
+          "fsolve(a, x, x = 0..2);  # after 0..1",
+          "fsolve(a, x, x = 1..2);",
+          "فترتين متداخلتين ممكن يرجعوا نفس الجذر. خلي كل فترة حول جذر واحد",
+          "Overlapping intervals can return the same root. Keep each interval around one root"
+        ]
+      ]
+    },
+    {
+      "n": "piecewise",
+      "l": 2,
+      "p": "",
+      "k": "اقتران متشعب متعدد القواعد شرط piecewise",
+      "d": [
+        "بيعرّف اقتران متشعب (كل قاعدة إلها شرط).",
+        "Defines a piecewise function (each rule has a condition)."
+      ],
+      "f": [
+        [
+          "f := piecewise(cond1, expr1, cond2, expr2);",
+          "شرط ثم قاعدته، وهكذا",
+          "A condition, then its rule, and so on"
+        ]
+      ],
+      "e": [
+        "f := piecewise(x <> 0, abs(x)^x, x = 0, 1);\nlimit(f, x = 0);",
+        "1",
+        "<> معناها لا يساوي. النهاية = 1 = f(0) فالاقتران متصل عند 0.",
+        "<> means not equal. The limit is 1 = f(0), so f is continuous at 0."
+      ],
+      "m": [
+        [
+          "f = piecewise(x < 0, x, x >= 0, -x);",
+          "f := piecewise(x < 0, x, x >= 0, -x);",
+          "لازم تخزنه بـ :=",
+          "Store it with :="
+        ],
+        [
+          "piecewise(x != 0, abs(x)^x, x = 0, 1);",
+          "piecewise(x <> 0, abs(x)^x, x = 0, 1);",
+          "لا يساوي بالميبل <>",
+          "Not equal in Maple is <>"
+        ],
+        [
+          "piecewise(x => 0, x, x < 0, -x);",
+          "piecewise(x >= 0, x, x < 0, -x);",
+          "أكبر أو يساوي >=",
+          "Greater than or equal is >="
+        ]
+      ]
+    },
+    {
+      "n": "evalc",
+      "l": 2,
+      "p": "",
+      "k": "اعداد مركبة جزء حقيقي تخيلي complex real imaginary Re Im",
+      "d": [
+        "مع Re بيرجع الجزء الحقيقي، ومع Im بيرجع الجزء التخيلي للعدد المركب.",
+        "With Re it returns the real part, and with Im the imaginary part, of a complex number."
+      ],
+      "f": [
+        [
+          "evalc(Re(expr));",
+          "الجزء الحقيقي",
+          "Real part"
+        ],
+        [
+          "evalc(Im(expr));",
+          "الجزء التخيلي",
+          "Imaginary part"
+        ]
+      ],
+      "e": [
+        "evalc(Re((2 + 3*I)/(5 - 7*I)));\nevalc(Im((2 + 3*I)/(5 - 7*I)));",
+        "-11/74\n29/74",
+        "",
+        ""
+      ],
+      "m": [
+        [
+          "evalc(Re(4 + 5i));",
+          "evalc(Re(4 + 5*I));",
+          "نقصت * ، و I لازم حرف كبير",
+          "Missing *, and I must be a capital letter"
+        ],
+        [
+          "evalc(Im(3 + 4*i));",
+          "evalc(Im(3 + 4*I));",
+          "i صغيرة بتعتبر متغير عادي",
+          "Lowercase i is treated as an ordinary variable"
+        ]
+      ]
+    },
+    {
+      "n": "taylor",
+      "l": 3,
+      "p": "",
+      "k": "سلسلة تايلور متسلسلة taylor series order",
+      "d": [
+        "بيطلع سلسلة تايلور للاقتران حول نقطة لرتبة معيّنة.",
+        "Generates the Taylor series of a function about a point up to a given order."
+      ],
+      "f": [
+        [
+          "taylor(f, x = a, n);",
+          "حول x = a، وحد الخطأ O((x - a)^n)",
+          "About x = a, with error term O((x - a)^n)"
+        ]
+      ],
+      "e": [
+        "taylor(exp(x), x = 0, 5);",
+        "1 + x + 1/2*x^2 + 1/6*x^3 + 1/24*x^4 + O(x^5)",
+        "بالامتحان استخدم الكلمتين series و order بالوصف. الدقة أعلى إشي عند المركز a.",
+        "In the exam use the words series and order in your description. Accuracy is highest at the centre a."
+      ],
+      "m": [
+        [
+          "taylor(sin(x), x = 0..6);",
+          "taylor(sin(x), x = 0, 6);",
+          "النقطة والرتبة بينهم فاصلة مش ..",
+          "The point and the order are separated by a comma, not .."
+        ],
+        [
+          "",
+          "",
+          "n هي رتبة حد الخطأ مش درجة كثير الحدود: taylor(f, x = 1, 3) بتعطي لغاية (x - 1)^2 (تقريب تربيعي).",
+          "n is the order of the error term, not the degree: taylor(f, x = 1, 3) goes up to (x - 1)^2 (the quadratic approximation)."
+        ]
+      ]
+    },
+    {
+      "n": "expand",
+      "l": 3,
+      "p": "",
+      "k": "فك توسيع expand",
+      "d": [
+        "بيفك التعبير لكثير حدود موسّع.",
+        "Expands an expression into a polynomial."
+      ],
+      "f": [
+        [
+          "expand(expr);",
+          "فك الأقواس",
+          "Multiply out the brackets"
+        ]
+      ],
+      "e": [
+        "expand((x + 2)^2);\nexpand((x + y)^3);",
+        "x^2 + 4*x + 4\nx^3 + 3*x^2*y + 3*x*y^2 + y^3",
+        "",
+        ""
+      ],
+      "m": [
+        [
+          "",
+          "",
+          "expand عكس factor: الأول بيفك الأقواس والثاني بيحلل لعوامل.",
+          "expand is the opposite of factor: one multiplies out, the other factors."
+        ]
+      ]
+    },
+    {
+      "n": "convert(polynom)",
+      "l": 3,
+      "p": "",
+      "k": "تحويل كثير حدود حذف حد الخطأ convert polynom taylor error term",
+      "d": [
+        "بيحذف حد الخطأ O(...) من سلسلة تايلور ويحوّلها لكثير حدود.",
+        "Removes the error term O(...) from a Taylor series and turns it into a polynomial."
+      ],
+      "f": [
+        [
+          "convert(T, polynom);",
+          "لازم تكتب polynom بالضبط",
+          "You must write polynom exactly"
+        ]
+      ],
+      "e": [
+        "T := taylor(sin(x), x = 0, 6);\nconvert(T, polynom);",
+        "T := x - 1/6*x^3 + 1/120*x^5 + O(x^6)\nx - 1/6*x^3 + 1/120*x^5",
+        "",
+        ""
+      ],
+      "m": [
+        [
+          "convert(T, polynomial);",
+          "convert(T, polynom);",
+          "الكلمة polynom مش polynomial",
+          "The word is polynom, not polynomial"
+        ],
+        [
+          "convert(T);",
+          "convert(T, polynom);",
+          "لازم تحدد لشو بدك تحوّل",
+          "You must say what to convert to"
+        ]
+      ]
+    },
+    {
+      "n": "convert(parfrac)",
+      "l": 4,
+      "p": "",
+      "k": "كسور جزئية تفكيك partial fractions parfrac convert",
+      "d": [
+        "بيفكّك الاقتران النسبي لكسور جزئية.",
+        "Breaks a rational function into partial fractions."
+      ],
+      "f": [
+        [
+          "convert(f, parfrac, x);",
+          "كسور جزئية بالنسبة لـ x",
+          "Partial fractions in x"
+        ]
+      ],
+      "e": [
+        "f := (7*x + 3)/(x^2 + 3*x + 2);\nconvert(f, parfrac, x);",
+        "11/(x + 2) - 4/(x + 1)",
+        "",
+        ""
+      ],
+      "m": [
+        [
+          "convert(f, partfrac, x);",
+          "convert(f, parfrac, x);",
+          "الكلمة parfrac بدون t",
+          "The word is parfrac, without a t"
+        ]
+      ]
+    },
+    {
+      "n": "int",
+      "l": 3,
+      "p": "",
+      "k": "تكامل محدد غير محدد integral integrate int evalf",
+      "d": [
+        "بيحسب التكامل (int بحرف صغير). إذا ما قدر يحسبه بيرجعه مثل ما هو، فبنستخدم evalf.",
+        "Computes an integral (lowercase int). If Maple cannot, it returns it unchanged, so use evalf."
+      ],
+      "f": [
+        [
+          "int(f, x);",
+          "تكامل غير محدد",
+          "Indefinite integral"
+        ],
+        [
+          "int(f, x = a..b);",
+          "تكامل محدد على [a, b]",
+          "Definite integral on [a, b]"
+        ],
+        [
+          "evalf(int(f, x = a..b));",
+          "قيمة عددية إجبارية",
+          "Force a numerical value"
+        ]
+      ],
+      "e": [
+        "int(x^2, x = 0..1);\nevalf(int(exp(x^2)/(x^2 + 1), x = 0..1));",
+        "1/3\n1.075954768",
+        "",
+        ""
+      ],
+      "m": [
+        [
+          "int(exp(x^2)/(x^2 + 1), x = 0..1);  # returned unevaluated",
+          "evalf(int(exp(x^2)/(x^2 + 1), x = 0..1));",
+          "إذا Maple ما أعطى جواب، لفّ التكامل بـ evalf",
+          "If Maple gives no answer, wrap the integral in evalf"
+        ],
+        [
+          "int(x^2, x, 0, 1);",
+          "int(x^2, x = 0..1);",
+          "حدود التكامل بتنكتب x = a..b",
+          "The limits are written x = a..b"
+        ],
+        [
+          "int(x^2);",
+          "int(x^2, x);",
+          "لازم تحدد متغير التكامل",
+          "You must name the variable of integration"
+        ]
+      ]
+    },
+    {
+      "n": "Int",
+      "l": 3,
+      "p": "",
+      "k": "عرض التكامل بدون حساب inert Int display",
+      "d": [
+        "Int بحرف كبير بيعرض التكامل بس بدون ما يحسبه (مفيد تتأكد إنك كتبته صح، أو مع changevar).",
+        "Capital Int only displays the integral without computing it (useful to check you typed it right, or with changevar)."
+      ],
+      "f": [
+        [
+          "Int(f, x);",
+          "عرض تكامل غير محدد",
+          "Display an indefinite integral"
+        ],
+        [
+          "Int(f, x = a..b);",
+          "عرض تكامل محدد",
+          "Display a definite integral"
+        ]
+      ],
+      "e": [
+        "Int(exp(x^2 + 1)*sin(3*x)/arctanh(x^2 + 2), x);",
+        [
+          "التكامل معروض بشكله الرياضي بدون حساب",
+          "The integral shown in math notation, not evaluated"
+        ],
+        "",
+        ""
+      ],
+      "m": [
+        [
+          "int(exp(x^2 + 1)*sin(3*x), x);  # display only",
+          "Int(exp(x^2 + 1)*sin(3*x), x);",
+          "للعرض بدون حساب لازم I كبيرة",
+          "To display without evaluating you need a capital I"
+        ]
+      ]
+    },
+    {
+      "n": "value",
+      "l": 3,
+      "p": "",
+      "k": "قيمة حساب value",
+      "d": [
+        "بيحسب قيمة تعبير معروض بشكل خامل مثل Int.",
+        "Computes the value of an inert expression such as Int."
+      ],
+      "f": [
+        [
+          "value(A);",
+          "احسب A",
+          "Compute A"
+        ],
+        [
+          "value(%);",
+          "احسب آخر ناتج",
+          "Compute the last result"
+        ]
+      ],
+      "e": [
+        "A := Int(x^2, x = 0..1);\nvalue(A);",
+        "1/3",
+        "",
+        ""
+      ],
+      "m": [
+        [
+          "eval(Int(x^2, x = 0..1));",
+          "value(Int(x^2, x = 0..1));",
+          "لحساب Int بنستخدم value",
+          "Use value to compute an Int"
+        ]
+      ]
+    },
+    {
+      "n": "with(student)",
+      "l": 3,
+      "p": "student",
+      "k": "حزمة الطالب student package load",
+      "d": [
+        "بيحمّل حزمة student. لازم قبل leftbox و rightbox و leftsum و rightsum و completesquare و changevar.",
+        "Loads the student package. Required before leftbox, rightbox, leftsum, rightsum, completesquare and changevar."
+      ],
+      "f": [
+        [
+          "with(student):",
+          "تحميل الحزمة",
+          "Load the package"
+        ]
+      ],
+      "e": [
+        "with(student):",
+        [
+          "(ما في ناتج ظاهر)",
+          "(no visible output)"
+        ],
+        "plot و factor وعنوان الرسمة ما بحتاجوا الحزمة.",
+        "plot, factor and plot titles do not need this package."
+      ],
+      "m": [
+        [
+          "with(students):",
+          "with(student):",
+          "اسم الحزمة student بدون s",
+          "The package name is student, without an s"
+        ],
+        [
+          "leftbox(x^2, x = 0..1, 10);",
+          "with(student):\nleftbox(x^2, x = 0..1, 10);",
+          "لازم تحمّل الحزمة قبل أي أمر منها",
+          "Load the package before any of its commands"
+        ]
+      ]
+    },
+    {
+      "n": "leftbox",
+      "l": 3,
+      "p": "student",
+      "k": "مستطيلات يسار رسم ريمان مساحة left box riemann rectangles",
+      "d": [
+        "بيرسم مستطيلات تقريب المساحة من اليسار.",
+        "Draws the left approximating rectangles under a curve."
+      ],
+      "f": [
+        [
+          "leftbox(f, x = a..b, n);",
+          "n مستطيل",
+          "n rectangles"
+        ],
+        [
+          "leftbox(f, x = a..b, n, xtickmarks = 6);",
+          "مع تدريجات على محور x",
+          "With tick marks on the x-axis"
+        ]
+      ],
+      "e": [
+        "with(student):\nleftbox(x^3, x = 0..1, 10, xtickmarks = 6);",
+        [
+          "رسمة 10 مستطيلات تحت x^3",
+          "10 rectangles under x^3"
+        ],
+        "اقتران متزايد: leftbox = تقدير أقل (under). متناقص: تقدير أكبر (over).",
+        "Increasing function: leftbox is an under-estimate. Decreasing: an over-estimate."
+      ],
+      "m": [
+        [
+          "leftbox(x^3, x = 0..1, 10);",
+          "with(student):\nleftbox(x^3, x = 0..1, 10);",
+          "لازم with(student): أول",
+          "with(student): must come first"
+        ]
+      ]
+    },
+    {
+      "n": "rightbox",
+      "l": 3,
+      "p": "student",
+      "k": "مستطيلات يمين رسم ريمان right box riemann rectangles",
+      "d": [
+        "بيرسم مستطيلات تقريب المساحة من اليمين.",
+        "Draws the right approximating rectangles under a curve."
+      ],
+      "f": [
+        [
+          "rightbox(f, x = a..b, n);",
+          "n مستطيل",
+          "n rectangles"
+        ],
+        [
+          "rightbox(f, x = a..b, n, xtickmarks = 6);",
+          "مع تدريجات",
+          "With tick marks"
+        ]
+      ],
+      "e": [
+        "with(student):\nrightbox(x^3, x = 0..1, 10, xtickmarks = 6);",
+        [
+          "رسمة 10 مستطيلات من اليمين",
+          "10 rectangles from the right"
+        ],
+        "اقتران متزايد: rightbox = تقدير أكبر (over). متناقص: تقدير أقل (under).",
+        "Increasing function: rightbox is an over-estimate. Decreasing: an under-estimate."
+      ],
+      "m": [
+        [
+          "rightbox(x^3, x = 0..1);",
+          "rightbox(x^3, x = 0..1, 10);",
+          "حدد عدد المستطيلات n",
+          "Give the number of rectangles n"
+        ]
+      ]
+    },
+    {
+      "n": "leftsum",
+      "l": 3,
+      "p": "student",
+      "k": "مجموع يسار ريمان left sum riemann",
+      "d": [
+        "بيعطي صيغة المجموع (∑) لمساحات المستطيلات اليسرى. للرقم العشري بنستخدم evalf.",
+        "Gives the summation (∑) of the left rectangle areas. Use evalf for a decimal value."
+      ],
+      "f": [
+        [
+          "leftsum(f, x = a..b, n);",
+          "صيغة المجموع",
+          "The summation"
+        ],
+        [
+          "evalf(leftsum(f, x = a..b, n));",
+          "القيمة العشرية",
+          "The decimal value"
+        ]
+      ],
+      "e": [
+        "with(student):\nleftsum(x^3, x = 0..1, 10);\nevalf(%);",
+        "0.2025000000",
+        "كل ما زاد n بتقرب القيمة من التكامل الحقيقي 0.25 (n = 50 بتعطي 0.2401، و n = 1000 بتعطي 0.2495002500).",
+        "As n grows the value approaches the true integral 0.25 (n = 50 gives 0.2401, n = 1000 gives 0.2495002500)."
+      ],
+      "m": [
+        [
+          "leftsum(x^3, x = 0..1, 10);  # a number is wanted",
+          "evalf(leftsum(x^3, x = 0..1, 10));",
+          "leftsum لحاله بيعطي ∑ مش رقم",
+          "leftsum alone gives a ∑, not a number"
+        ]
+      ]
+    },
+    {
+      "n": "rightsum",
+      "l": 3,
+      "p": "student",
+      "k": "مجموع يمين ريمان right sum riemann",
+      "d": [
+        "بيعطي صيغة المجموع (∑) لمساحات المستطيلات اليمنى. القيمة الحقيقية بين leftsum و rightsum.",
+        "Gives the summation (∑) of the right rectangle areas. The true value lies between leftsum and rightsum."
+      ],
+      "f": [
+        [
+          "rightsum(f, x = a..b, n);",
+          "صيغة المجموع",
+          "The summation"
+        ],
+        [
+          "evalf(rightsum(f, x = a..b, n));",
+          "القيمة العشرية",
+          "The decimal value"
+        ]
+      ],
+      "e": [
+        "with(student):\nevalf(rightsum(x^3, x = 0..1, 10));",
+        "0.3025000000",
+        "",
+        ""
+      ],
+      "m": [
+        [
+          "evalf(rightsum(x^3, 0..1, 10));",
+          "evalf(rightsum(x^3, x = 0..1, 10));",
+          "الفترة لازم فيها اسم المتغير x = 0..1",
+          "The range must include the variable: x = 0..1"
+        ]
+      ]
+    },
+    {
+      "n": "completesquare",
+      "l": 3,
+      "p": "student",
+      "k": "اكمال المربع complete the square",
+      "d": [
+        "بيكتب التعبير التربيعي على شكل مربع كامل. مفيد لتبسيط التكاملات.",
+        "Rewrites a quadratic in completed-square form. Useful for simplifying integrals."
+      ],
+      "f": [
+        [
+          "completesquare(expr, x);",
+          "إكمال المربع بالنسبة لـ x",
+          "Complete the square in x"
+        ]
+      ],
+      "e": [
+        "with(student):\ncompletesquare(x^2 + 4*x - 6, x);",
+        "(x + 2)^2 - 10",
+        "",
+        ""
+      ],
+      "m": [
+        [
+          "completesquare(x^2 + 4*x - 6, x);",
+          "with(student):\ncompletesquare(x^2 + 4*x - 6, x);",
+          "الأمر من حزمة student",
+          "The command is in the student package"
+        ],
+        [
+          "completesquare(x^2 + 4*x - 6);",
+          "completesquare(x^2 + 4*x - 6, x);",
+          "حدد المتغير",
+          "Name the variable"
+        ]
+      ]
+    },
+    {
+      "n": "implicitdiff",
+      "l": 4,
+      "p": "",
+      "k": "اشتقاق ضمني dy/dx implicit differentiation",
+      "d": [
+        "بيحسب المشتقة الضمنية dy/dx من معادلة.",
+        "Computes the implicit derivative dy/dx of an equation."
+      ],
+      "f": [
+        [
+          "implicitdiff(equ, y, x);",
+          "dy/dx (الترتيب مهم)",
+          "dy/dx (order matters)"
+        ]
+      ],
+      "e": [
+        "implicitdiff(x^2 + y^2 = 1, y, x);",
+        "-x/y",
+        "",
+        ""
+      ],
+      "m": [
+        [
+          "implicitdiff(x^2 + y^2 = 1, x, y);  # dy/dx wanted",
+          "implicitdiff(x^2 + y^2 = 1, y, x);",
+          "الترتيب المعكوس بيعطي dx/dy",
+          "The reversed order gives dx/dy"
+        ],
+        [
+          "implicitdiff(x^2 + y^2, y, x);",
+          "implicitdiff(x^2 + y^2 = 1, y, x);",
+          "اكتب المعادلة كاملة",
+          "Write the full equation"
+        ]
+      ]
+    },
+    {
+      "n": "changevar",
+      "l": 4,
+      "p": "student",
+      "k": "تعويض تكامل بالتعويض تغيير متغير substitution change variable",
+      "d": [
+        "بيعمل تعويض (تغيير متغير) داخل التكامل بدون ما يحسبه. بعدها value لحساب الناتج.",
+        "Performs a substitution (change of variable) inside an integral without evaluating it. Then use value."
+      ],
+      "f": [
+        [
+          "changevar(g(x) = u, Int(f, x), u);",
+          "التعويض u = g(x)",
+          "The substitution u = g(x)"
+        ],
+        [
+          "value(%);",
+          "احسب الناتج النهائي",
+          "Compute the final result"
+        ]
+      ],
+      "e": [
+        "with(student):\nA := Int(x*(x^2 + 1)^5, x);\nchangevar(x^2 + 1 = u, A, u);\nvalue(%);",
+        "Int(u^5/2, u)\nu^6/12",
+        "",
+        ""
+      ],
+      "m": [
+        [
+          "changvar(u = x^4 + 1, int((x^4 + 1)^5, x), x);",
+          "changevar(u = x^4 + 1, Int((x^4 + 1)^5, x), u);",
+          "نقص حرف e، ولازم Int بحرف كبير، والمتغير الأخير u",
+          "A missing e, Int must be capital, and the last variable is u"
+        ],
+        [
+          "changevar(x^2 + 1 = u, Int(x*sin(x^2 + 1), x), u);",
+          "with(student):\nchangevar(x^2 + 1 = u, Int(x*sin(x^2 + 1), x), u);",
+          "changevar من حزمة student",
+          "changevar is in the student package"
+        ]
+      ]
+    },
+    {
+      "n": "isprime",
+      "l": 4,
+      "p": "",
+      "k": "عدد اولي فحص prime check",
+      "d": [
+        "بيفحص إذا العدد أولي: بيرجع true أو false.",
+        "Checks whether a number is prime: returns true or false."
+      ],
+      "f": [
+        [
+          "isprime(n);",
+          "true / false",
+          "true / false"
+        ]
+      ],
+      "e": [
+        "isprime(1);\nisprime(2);\nisprime(17);\nisprime(21);",
+        "false\ntrue\ntrue\nfalse",
+        "العدد 1 مش أولي، و2 أصغر عدد أولي. انتبه: 51 = 3 × 17 و57 = 3 × 19 مش أوليين.",
+        "1 is not prime, and 2 is the smallest prime. Note: 51 = 3 × 17 and 57 = 3 × 19 are not prime."
+      ],
+      "m": [
+        [
+          "isPrime(17);",
+          "isprime(17);",
+          "الأمر كله بحروف صغيرة",
+          "The whole command is lowercase"
+        ]
+      ]
+    },
+    {
+      "n": "nextprime",
+      "l": 4,
+      "p": "",
+      "k": "العدد الاولي التالي next prime",
+      "d": [
+        "بيرجع أول عدد أولي أكبر من n (أكبر تماماً).",
+        "Returns the first prime strictly greater than n."
+      ],
+      "f": [
+        [
+          "nextprime(n);",
+          "أول أولي بعد n",
+          "The first prime after n"
+        ]
+      ],
+      "e": [
+        "nextprime(1);\nnextprime(16);\nnextprime(11);",
+        "2\n17\n13",
+        "nextprime(11) بتعطي 13 مش 11 لأنه لازم أكبر تماماً.",
+        "nextprime(11) gives 13, not 11, because it must be strictly greater."
+      ],
+      "m": [
+        [
+          "next_prime(10);",
+          "nextprime(10);",
+          "بدون شرطة تحتية",
+          "No underscore"
+        ]
+      ]
+    },
+    {
+      "n": "rand",
+      "l": 4,
+      "p": "",
+      "k": "عدد عشوائي random",
+      "d": [
+        "بيولّد عدد صحيح عشوائي ضمن فترة. القوسين الفاضيين () بالآخر إجباريين.",
+        "Generates a random integer in a range. The empty brackets () at the end are required."
+      ],
+      "f": [
+        [
+          "rand(a..b)();",
+          "عدد عشوائي من a إلى b",
+          "A random integer from a to b"
+        ]
+      ],
+      "e": [
+        "n := rand(1..50)():\nif isprime(n) then\n  print(\"The number is Prime\");\nelse\n  print(\"The number is not Prime\");\nend if;",
+        [
+          "بيطبع واحدة من الجملتين حسب العدد العشوائي",
+          "Prints one of the two messages depending on the random number"
+        ],
+        "",
+        ""
+      ],
+      "m": [
+        [
+          "rand(1..1000);",
+          "rand(1..1000)();",
+          "بدون () بيرجع إجراء (procedure) مش رقم",
+          "Without () it returns a procedure, not a number"
+        ],
+        [
+          "random(1..1000)();",
+          "rand(1..1000)();",
+          "اسم الأمر rand",
+          "The command name is rand"
+        ]
+      ]
+    },
+    {
+      "n": "array",
+      "l": 4,
+      "p": "",
+      "k": "مصفوفة تخزين عناصر array store",
+      "d": [
+        "بيعرّف مصفوفة فاضية بعدد خانات محدد، وبنعبيها A[i] := قيمة.",
+        "Defines an empty array with a fixed number of cells, filled with A[i] := value."
+      ],
+      "f": [
+        [
+          "A := array(1..n):",
+          "مصفوفة من 1 إلى n",
+          "An array from 1 to n"
+        ],
+        [
+          "A[i] := value:",
+          "تخزين بالخانة i",
+          "Store in cell i"
+        ],
+        [
+          "eval(A);",
+          "عرض كل العناصر",
+          "Show all elements"
+        ]
+      ],
+      "e": [
+        "a := array(1..3):\na[1] := nextprime(10):\na[2] := nextprime(a[1]):\na[3] := nops([x, y, z, w]):\neval(a);",
+        "[11, 13, 4]",
+        "",
+        ""
+      ],
+      "m": [
+        [
+          "A := array[1..10];",
+          "A := array(1..10);",
+          "array بأقواس دائرية",
+          "array takes round brackets"
+        ],
+        [
+          "A;  # to show the elements",
+          "eval(A);",
+          "كتابة A لحالها بتطبع اسمها بس، لازم eval(A)",
+          "Typing A alone prints only its name; use eval(A)"
+        ]
+      ]
+    },
+    {
+      "n": "[ ] { }",
+      "l": 4,
+      "p": "",
+      "k": "قائمة مجموعة اقواس list set brackets",
+      "d": [
+        "[ ] قائمة: مرتبة وبتقبل التكرار. { } مجموعة: بدون تكرار. ( ) للأوامر والاقترانات.",
+        "[ ] is a list: ordered, repeats allowed. { } is a set: no repeats. ( ) is for commands and functions."
+      ],
+      "f": [
+        [
+          "L := [3, 1, 3];",
+          "قائمة",
+          "A list"
+        ],
+        [
+          "S := {3, 1, 3};",
+          "مجموعة (بتشيل التكرار)",
+          "A set (removes repeats)"
+        ],
+        [
+          "L[2];",
+          "العنصر الثاني من القائمة",
+          "The second element of the list"
+        ]
+      ],
+      "e": [
+        "S := {3, 1, 3};\nL := [3, 1, 3];",
+        "S := {1, 3}\nL := [3, 1, 3]",
+        "",
+        ""
+      ],
+      "m": [
+        [
+          "plot((f, g), x = 0..1);",
+          "plot([f, g], x = 0..1);",
+          "أكثر من اقتران بالرسم بأقواس مربعة",
+          "Several functions in plot use square brackets"
+        ]
+      ]
+    },
+    {
+      "n": "nops",
+      "l": 4,
+      "p": "",
+      "k": "عدد العناصر طول count elements number of operands",
+      "d": [
+        "بيرجع عدد العناصر بقائمة أو مجموعة.",
+        "Returns the number of elements in a list or set."
+      ],
+      "f": [
+        [
+          "nops(L);",
+          "عدد العناصر",
+          "The number of elements"
+        ]
+      ],
+      "e": [
+        "nops({1, 2, 71, 8, 161, 8});\nnops([1, 2, 3, 7, 10, 20, 50, 17]);",
+        "5\n8",
+        "بالمجموعة الرقم 8 مكرر، والمجموعة بتشيل التكرار فعددها 5 مش 6.",
+        "In the set the number 8 appears twice, and a set drops repeats, so the count is 5, not 6."
+      ],
+      "m": [
+        [
+          "nop([x, y, z]);",
+          "nops([x, y, z]);",
+          "اسم الأمر nops",
+          "The command name is nops"
+        ]
+      ]
+    },
+    {
+      "n": "op",
+      "l": 4,
+      "p": "",
+      "k": "عناصر اضافة لمجموعة operands elements add to set",
+      "d": [
+        "بيطلع عناصر القائمة أو المجموعة. بنستخدمه لنضيف عنصر لمجموعة.",
+        "Extracts the elements of a list or set. Used to add an element to a set."
+      ],
+      "f": [
+        [
+          "op(S);",
+          "عناصر S بدون أقواس",
+          "The elements of S without brackets"
+        ],
+        [
+          "S := {op(S), x};",
+          "إضافة x للمجموعة S",
+          "Add x to the set S"
+        ]
+      ],
+      "e": [
+        "S := {15}:\nS := {op(S), 20};",
+        "S := {15, 20}",
+        "",
+        ""
+      ],
+      "m": [
+        [
+          "S := {S, 20};",
+          "S := {op(S), 20};",
+          "بدون op بتصير مجموعة جوا مجموعة",
+          "Without op you get a set inside a set"
+        ]
+      ]
+    },
+    {
+      "n": "for",
+      "l": 4,
+      "p": "",
+      "k": "حلقة تكرار لوب while do loop iteration",
+      "d": [
+        "حلقة تكرار. ممكن نضيف while لإيقاف الحلقة لما الشرط يصير خطأ.",
+        "A loop. Add while to stop the loop as soon as the condition becomes false."
+      ],
+      "f": [
+        [
+          "for i from a to b do\n  ...\nend do;",
+          "تكرار من a إلى b",
+          "Repeat from a to b"
+        ],
+        [
+          "for i from a to b while cond do\n  ...\nend do;",
+          "تتوقف لما cond يصير خطأ",
+          "Stops when cond becomes false"
+        ],
+        [
+          "for i from a to b by s do\n  ...\nend do;",
+          "بخطوة s",
+          "With step s"
+        ]
+      ],
+      "e": [
+        "A := array(1..10):\nfor i from 1 to 10 do\n  A[i] := i^2;\nend do;\neval(A);",
+        "[1, 4, 9, 16, 25, 36, 49, 64, 81, 100]",
+        "",
+        ""
+      ],
+      "m": [
+        [
+          "for i from 1 to 5\n  print(i^2);\nend;",
+          "for i from 1 to 5 do\n  print(i^2);\nend do;",
+          "نقصت do بالسطر الأول، والإغلاق end do",
+          "do is missing on the first line, and the loop closes with end do"
+        ],
+        [
+          "for i = 1 to 5 do",
+          "for i from 1 to 5 do",
+          "بنكتب from مش =",
+          "Write from, not ="
+        ]
+      ]
+    },
+    {
+      "n": "if",
+      "l": 4,
+      "p": "",
+      "k": "شرط اذا والا if then else elif condition",
+      "d": [
+        "جملة شرطية: إذا الشرط صح نفّذ، وإلا نفّذ else.",
+        "A conditional: if the condition is true run the block, otherwise run else."
+      ],
+      "f": [
+        [
+          "if cond then\n  ...\nend if;",
+          "شرط بسيط",
+          "A simple condition"
+        ],
+        [
+          "if cond then\n  ...\nelse\n  ...\nend if;",
+          "مع else",
+          "With else"
+        ],
+        [
+          "if c1 then ... elif c2 then ... else ... end if;",
+          "أكثر من شرط",
+          "Several conditions"
+        ]
+      ],
+      "e": [
+        "A := [4, 11, 20, 7, 6, 9]:\nB := {}:\nfor i from 1 to 6 do\n  if is(A[i], odd) then\n    B := {op(B), A[i]};\n  end if;\nend do;\nprint(B);",
+        "{7, 9, 11}",
+        "",
+        ""
+      ],
+      "m": [
+        [
+          "if isprime(n)\n  print(\"Prime\");\nend if;",
+          "if isprime(n) then\n  print(\"Prime\");\nend if;",
+          "نقصت then",
+          "then is missing"
+        ],
+        [
+          "if A[i] > 10 then S := {op(S), A[i]};",
+          "if A[i] > 10 then S := {op(S), A[i]}; end if;",
+          "كل if لازم تتسكّر بـ end if",
+          "Every if must close with end if"
+        ]
+      ]
+    },
+    {
+      "n": "is(x, odd)",
+      "l": 4,
+      "p": "",
+      "k": "فردي زوجي فحص odd even is",
+      "d": [
+        "بيفحص خاصية للعدد، مثل إذا فردي odd أو زوجي even.",
+        "Checks a property of a number, such as odd or even."
+      ],
+      "f": [
+        [
+          "is(n, odd);",
+          "هل n فردي؟",
+          "Is n odd?"
+        ],
+        [
+          "is(n, even);",
+          "هل n زوجي؟",
+          "Is n even?"
+        ]
+      ],
+      "e": [
+        "is(7, odd);\nis(10, odd);",
+        "true\nfalse",
+        "",
+        ""
+      ],
+      "m": [
+        [
+          "is(A[i] odd)",
+          "is(A[i], odd)",
+          "نقصت الفاصلة",
+          "The comma is missing"
+        ]
+      ]
+    },
+    {
+      "n": "print",
+      "l": 4,
+      "p": "",
+      "k": "طباعة عرض نص print output",
+      "d": [
+        "بيطبع قيمة أو نص.",
+        "Prints a value or text."
+      ],
+      "f": [
+        [
+          "print(expr);",
+          "طباعة قيمة",
+          "Print a value"
+        ],
+        [
+          "print(\"text\");",
+          "طباعة نص",
+          "Print text"
+        ]
+      ],
+      "e": [
+        "S := {15, 20}:\nprint(S);\nprint(\"Done\");",
+        "{15, 20}\n\"Done\"",
+        "",
+        ""
+      ],
+      "m": [
+        [
+          "print(The number is Prime);",
+          "print(\"The number is Prime\");",
+          "النص لازم بين علامتي تنصيص",
+          "Text must be in double quotes"
+        ]
+      ]
+    },
+    {
+      "n": "lprint",
+      "l": 4,
+      "p": "",
+      "k": "طباعة سطر نص بدون علامات تنصيص lprint line print",
+      "d": [
+        "بيطبع النص أو القيمة على سطر واحد، والنص بيطلع بدون علامات التنصيص.",
+        "Prints text or a value on one line; text is shown without the quotes."
+      ],
+      "f": [
+        [
+          "lprint(\"statement\");",
+          "طباعة جملة",
+          "Print a statement"
+        ],
+        [
+          "lprint(expr);",
+          "طباعة قيمة على سطر واحد",
+          "Print a value on one line"
+        ]
+      ],
+      "e": [
+        "lprint(\"uniiiii\");\nprint(\"uniiiii\");",
+        "uniiiii\n\"uniiiii\"",
+        "الفرق: lprint بتطبع النص بدون علامات التنصيص، و print بتطبعه معها.",
+        "The difference: lprint prints text without quotes, print prints it with them."
+      ],
+      "m": [
+        [
+          "lprint(uniiiii);",
+          "lprint(\"uniiiii\");",
+          "النص لازم بين علامتي تنصيص",
+          "Text must be in double quotes"
+        ],
+        [
+          "Lprint(\"Done\");",
+          "lprint(\"Done\");",
+          "الأمر بحروف صغيرة",
+          "The command is lowercase"
+        ]
+      ]
+    }
+  ]
+}
